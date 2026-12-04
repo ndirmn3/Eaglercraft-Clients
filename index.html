@@ -9,7 +9,6 @@
     <title>Eaglercraft Client Launcher</title>
     <link id="main-favicon" rel="icon" type="image/x-icon"
           href="https://raw.githubusercontent.com/ndirmn3/Standalone-Eaglercraft-Files/refs/heads/main/favicons/main.png">
-    <!-- External web fonts removed for full standalone/file:// operation. -->
     <script>
         (function () {
             var root = document.documentElement;
@@ -44,6 +43,12 @@
 *,
 *::before,
 *::after { box-sizing: border-box; }
+
+@supports (corner-shape: squircle) {
+    *,
+    *::before,
+    *::after { corner-shape: squircle; }
+}
 
 :root {
     --bg: #090b0a;
@@ -3031,27 +3036,12 @@ html { overscroll-behavior-y: none; }
 
 .rubber-surface {
     will-change: translate;
-    transition: translate 620ms cubic-bezier(.25, .9, .3, 1);
-}
-
-.rubber-surface.is-rubberbanding,
-.client-column-content.is-rubberbanding > *,
-.client-column-content.is-rubberbanding .client-group {
-    transition: none;
 }
 
 .settings-content,
 .client-info-body,
 .ranking {
     overscroll-behavior: contain;
-}
-
-html.reduce-motion .client-column-content > *,
-html.reduce-motion .client-column-content .client-group,
-html.reduce-motion .rubber-surface {
-    transform: none !important;
-    translate: none !important;
-    transition: none !important;
 }
 
 /* ---------- reduce motion ---------- */
@@ -3194,7 +3184,7 @@ html.reduce-motion .spark { display: none; }
             </div>
             <div class="hero-panel-foot">
                 <span>Wisp servers ready</span>
-                <span class="mono">v3.2.4</span>
+                <span class="mono">v3.2.5</span>
             </div>
             <svg class="hero-cube" viewBox="0 0 220 220" aria-hidden="true">
                 <defs>
@@ -3430,7 +3420,7 @@ html.reduce-motion .spark { display: none; }
             <span><kbd>F</kbd> Favorites</span>
         </div>
         <div class="footer-meta">
-            <span class="mono">BUILD 3.2.4</span>
+            <span class="mono">BUILD 3.2.5</span>
             <span>Not affiliated with Mojang or Microsoft.</span>
         </div>
     </div>
@@ -4492,7 +4482,7 @@ function countUpDuration(value) {
     const target = Math.max(0, Math.abs(Number(value) || 0));
     // Smaller totals get more time per digit, while larger totals scale up to a
     // sensible cap instead of dragging on.
-    return Math.round(Math.min(2600, 1500 + target * 15));
+    return Math.round(Math.min(2400, 1600 + target * 10));
 }
 
 function setStatNumber(element, value, animate = true) {
@@ -7673,7 +7663,7 @@ function createDarkVeil(canvas) {
         grain: 0.028,
         quality: 0.45,
         mouseInteraction: true,
-        mouseStrength: 0.5,
+        mouseStrength: 0.47,
         opacity: 0.66
     };
 
@@ -7759,14 +7749,14 @@ function createDarkVeil(canvas) {
         state.intro = Math.min(1, state.intro + dt / DARK_VEIL_INTRO_SECONDS);
 
         const engaged = settings.mouseInteraction && pointer.inside;
-        const follow = 1 - Math.exp(-dt * 5);
+        const follow = 1 - Math.exp(-dt * 3.5);
         state.x += (pointer.x - state.x) * follow;
         state.y += (pointer.y - state.y) * follow;
-        state.touch += ((engaged ? 1 : 0) - state.touch) * (1 - Math.exp(-dt * 2.6));
+        state.touch += ((engaged ? 1 : 0) - state.touch) * (1 - Math.exp(-dt * 2));
 
         const lightGoalX = engaged ? pointer.x / Math.max(view.width, 1) : 0.5;
         const lightGoalY = engaged ? pointer.y / Math.max(view.height, 1) : 0.15;
-        const lightFollow = 1 - Math.exp(-dt * 3);
+        const lightFollow = 1 - Math.exp(-dt * 2.5);
         state.lightX += (lightGoalX - state.lightX) * lightFollow;
         state.lightY += (lightGoalY - state.lightY) * lightFollow;
 
@@ -7912,12 +7902,6 @@ function startDarkVeil() {
     darkVeilInstance.setOpacity(launcherSettings.background === 'ambient' ? 0.9 : 0.62);
     canvas.style.opacity = launcherSettings.background === 'ambient' ? '0.9' : '0.62';
     darkVeilInstance.start();
-}
-
-function stopDarkVeil() {
-    if (darkVeilInstance) darkVeilInstance.stop();
-    const canvas = document.getElementById('dark-veil-canvas');
-    if (canvas) canvas.style.opacity = '0';
 }
 
 /* ============================================================
