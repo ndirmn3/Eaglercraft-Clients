@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="color-scheme" content="dark">
-    <meta name="theme-color" content="#0a0c0b">
+    <meta name="theme-color" content="#121212">
     <meta name="description" content="A curated, single-page launcher for Eaglercraft clients. Browse vanilla, modded and hacked builds, pin favorites, and jump straight into the game.">
     <title>Eaglercraft Client Launcher</title>
     <link id="main-favicon" rel="icon" type="image/x-icon"
@@ -27,6 +27,7 @@
                 if (allowed.density.indexOf(saved.density) >= 0) root.dataset.density = saved.density;
                 if (allowed.animation.indexOf(saved.animation) >= 0) root.dataset.animation = saved.animation;
                 if (allowed.background.indexOf(saved.background) >= 0) root.dataset.bg = saved.background;
+                if (saved.clay === true) root.classList.add('clay');
                 if (typeof saved.reduceMotion === 'boolean') reduce = saved.reduceMotion;
             } catch (error) {
                 /* Storage may be unavailable; keep the default appearance. */
@@ -37,7 +38,7 @@
 
 <style>
 /* ============================================================
-   Eaglercraft Client Launcher â€” core tokens & base
+   Eaglercraft Client Launcher: core tokens & base
    ============================================================ */
 
 *,
@@ -51,23 +52,23 @@
 }
 
 :root {
-    --bg: #090b0a;
-    --bg-soft: #0c0f0d;
-    --panel: #101411;
-    --panel-2: #141a15;
-    --panel-3: #1a211b;
+    --bg: #0a0a0a;
+    --bg-soft: #0d0d0d;
+    --panel: #121212;
+    --panel-2: #171717;
+    --panel-3: #1d1d1d;
     --text: #f3f1e9;
     --text-2: #b7bcb2;
     --text-3: #7c837a;
-    --line: rgba(243, 241, 233, .085);
-    --line-2: rgba(243, 241, 233, .16);
-    --accent: #f0a63c;
-    --accent-bright: #ffc973;
-    --accent-ink: #1b1205;
-    --green: #7fca83;
-    --green-ink: #07160a;
-    --danger: #e06a5b;
-    --danger-soft: rgba(224, 106, 91, .12);
+    --line: rgba(247, 245, 239, .1);
+    --line-2: rgba(247, 245, 239, .18);
+    --accent: #e7b873;
+    --accent-bright: #f4d39c;
+    --accent-ink: #2a1c08;
+    --green: #93d49a;
+    --green-ink: #0d2114;
+    --danger: #e08e83;
+    --danger-soft: rgba(224, 142, 131, .14);
     --radius-xs: 4px;
     --radius-sm: 7px;
     --radius-md: 11px;
@@ -87,11 +88,11 @@
     color-scheme: dark;
 }
 
-html[data-accent="emerald"] { --accent: #7fca83; --accent-bright: #a9e6a9; --accent-ink: #07160a; }
-html[data-accent="ice"] { --accent: #7cc7e8; --accent-bright: #abe2f6; --accent-ink: #04151c; }
-html[data-accent="redstone"] { --accent: #e06a5b; --accent-bright: #ff9788; --accent-ink: #1c0705; }
-html[data-accent="amethyst"] { --accent: #b58ae0; --accent-bright: #d4b3f4; --accent-ink: #160b20; }
-html[data-accent="mono"] { --accent: #d8d8d2; --accent-bright: #ffffff; --accent-ink: #0b0b0a; }
+html[data-accent="emerald"] { --accent: #8fcf9f; --accent-bright: #b9e7c1; --accent-ink: #0d2114; }
+html[data-accent="ice"] { --accent: #91cbe4; --accent-bright: #bfe8f5; --accent-ink: #09202a; }
+html[data-accent="redstone"] { --accent: #df9187; --accent-bright: #f3b7ad; --accent-ink: #2a100d; }
+html[data-accent="amethyst"] { --accent: #c0a4df; --accent-bright: #ddc8f2; --accent-ink: #1e112b; }
+html[data-accent="mono"] { --accent: #d8dad3; --accent-bright: #f2f3ee; --accent-ink: #171813; }
 
 html[data-animation="calm"] { --dur: .3s; --tilt-amp: .6; }
 html[data-animation="expressive"] { --dur: .16s; --tilt-amp: 2.4; }
@@ -106,9 +107,9 @@ body {
     margin: 0;
     min-height: 100vh;
     background:
-        radial-gradient(1100px 620px at 12% -8%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 62%),
-        radial-gradient(900px 700px at 94% 4%, color-mix(in srgb, var(--green) 4.5%, transparent), transparent 62%),
-        radial-gradient(900px 900px at 50% 120%, color-mix(in srgb, var(--accent) 2.5%, transparent), transparent 65%),
+        radial-gradient(1200px 700px at 50% -12%, rgba(255, 255, 255, .055), transparent 62%),
+        radial-gradient(1100px 620px at 12% -8%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 62%),
+        radial-gradient(900px 900px at 50% 120%, color-mix(in srgb, var(--accent) 3.5%, transparent), transparent 65%),
         var(--bg);
     color: var(--text);
     font-family: var(--font-sans);
@@ -138,17 +139,17 @@ img, svg { display: block; }
 
 * {
     scrollbar-width: thin;
-    scrollbar-color: rgba(243, 241, 233, .16) transparent;
+    scrollbar-color: rgba(247, 245, 239, .18) transparent;
 }
 *::-webkit-scrollbar { width: 8px; height: 8px; }
 *::-webkit-scrollbar-track { background: transparent; }
 *::-webkit-scrollbar-thumb {
-    background: rgba(243, 241, 233, .14);
+    background: rgba(247, 245, 239, .16);
     border-radius: 99px;
     border: 2px solid transparent;
     background-clip: padding-box;
 }
-*::-webkit-scrollbar-thumb:hover { background: rgba(243, 241, 233, .25); background-clip: padding-box; }
+*::-webkit-scrollbar-thumb:hover { background: rgba(247, 245, 239, .28); background-clip: padding-box; }
 
 .sr-only {
     position: absolute;
@@ -347,7 +348,7 @@ html[data-bg="off"] #dark-veil-canvas { opacity: 0 !important; }
 }
 
 .site-header.is-scrolled {
-    background: rgba(9, 11, 10, .78);
+    background: rgba(18, 18, 18, .82);
     border-bottom-color: var(--line);
     backdrop-filter: blur(18px) saturate(130%);
     -webkit-backdrop-filter: blur(18px) saturate(130%);
@@ -1079,16 +1080,26 @@ html[data-bg="off"] #dark-veil-canvas { opacity: 0 !important; }
     border-radius: var(--radius-md);
     background:
         linear-gradient(155deg, color-mix(in srgb, var(--card-accent, var(--accent)) 13%, var(--panel)), var(--panel) 62%);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .045), 0 22px 50px -42px #000;
+    box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--card-accent, var(--accent)) 24%, rgba(255, 255, 255, .08)),
+        inset 0 34px 44px -46px color-mix(in srgb, var(--card-accent, var(--accent)) 34%, transparent),
+        0 24px 50px -42px #000,
+        0 8px 18px -16px rgba(0, 0, 0, .55);
     transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0));
     transition: border-color var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
-.featured-card.is-primary { --card-accent: var(--accent); }
-.featured-card.is-secondary { --card-accent: var(--green); }
+.featured-card.is-primary,
+.featured-card.is-secondary { --card-accent: var(--accent); }
+/* v3.3.3: the secondary card used to be hard-coded green; it now follows the accent like the primary. */
 .featured-card:hover {
     --lift: -2px;
     border-color: color-mix(in srgb, var(--card-accent) 48%, transparent);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06), 0 30px 60px -40px #000, 0 0 40px -26px var(--card-accent);
+    box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--card-accent, var(--accent)) 36%, rgba(255, 255, 255, .12)),
+        inset 0 40px 50px -48px color-mix(in srgb, var(--card-accent, var(--accent)) 48%, transparent),
+        0 32px 62px -40px #000,
+        0 12px 24px -18px rgba(0, 0, 0, .62),
+        0 0 40px -26px var(--card-accent);
 }
 
 .featured-card::before {
@@ -1145,7 +1156,7 @@ html[data-bg="off"] #dark-veil-canvas { opacity: 0 !important; }
     white-space: nowrap;
 }
 .featured-card.is-primary .featured-badge { --card-ink: var(--accent-ink); }
-.featured-card.is-secondary .featured-badge { --card-ink: var(--green-ink); }
+.featured-card.is-secondary .featured-badge { --card-ink: var(--accent-ink); }
 
 .featured-copy {
     position: relative;
@@ -1625,7 +1636,17 @@ html[data-bg="off"] #dark-veil-canvas { opacity: 0 !important; }
     overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 7px;
-    background: rgba(255, 255, 255, .016);
+    background:
+        linear-gradient(180deg,
+            color-mix(in srgb, var(--accent) 6%, rgba(255, 255, 255, .055)) 0%,
+            rgba(255, 255, 255, .012) 34%,
+            rgba(255, 255, 255, .016) 100%);
+    box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--accent) 18%, rgba(255, 255, 255, .1)),
+        inset 0 18px 26px -26px color-mix(in srgb, var(--accent) 42%, transparent),
+        0 1px 2px rgba(0, 0, 0, .32),
+        0 9px 20px -18px rgba(0, 0, 0, .72),
+        0 20px 38px -34px rgba(0, 0, 0, .62);
     transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--lift, 0));
     transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease), transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease);
 }
@@ -1642,7 +1663,17 @@ html[data-bg="off"] #dark-veil-canvas { opacity: 0 !important; }
 .client-card:hover {
     --lift: -1px;
     border-color: var(--line-2);
-    background: rgba(255, 255, 255, .03);
+    background:
+        linear-gradient(180deg,
+            color-mix(in srgb, var(--accent) 10%, rgba(255, 255, 255, .075)) 0%,
+            rgba(255, 255, 255, .024) 34%,
+            rgba(255, 255, 255, .03) 100%);
+    box-shadow:
+        inset 0 1px 0 color-mix(in srgb, var(--accent) 30%, rgba(255, 255, 255, .14)),
+        inset 0 22px 30px -28px color-mix(in srgb, var(--accent) 52%, transparent),
+        0 2px 4px rgba(0, 0, 0, .34),
+        0 16px 30px -22px rgba(0, 0, 0, .78),
+        0 30px 50px -42px rgba(0, 0, 0, .72);
 }
 .client-card:hover::before { opacity: .85; }
 
@@ -1838,6 +1869,132 @@ html[data-density="compact"] .client-list { gap: 5px; }
 .btn-secondary:active,
 .btn-danger:active { transform: translateY(1px); }
 
+/* ---------- normal control depth ---------- */
+
+.header-btn,
+.chip,
+.select-wrap,
+.icon-btn,
+.modal-close,
+.search-clear,
+.to-top,
+.toggle-switch,
+.btn-primary,
+.btn-secondary,
+.btn-danger,
+.swatch,
+.favicon-option,
+.segmented button,
+.settings-nav button {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .055),
+        inset 0 -1px 0 rgba(0, 0, 0, .1),
+        0 1px 2px rgba(0, 0, 0, .2),
+        0 4px 10px -9px rgba(0, 0, 0, .52);
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+        background var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+        transform var(--dur) var(--ease);
+}
+
+.header-btn:hover,
+.chip:hover,
+.select-wrap:hover,
+.icon-btn:hover,
+.modal-close:hover,
+.search-clear:hover,
+.to-top:hover,
+.swatch:hover,
+.favicon-option:hover,
+.segmented button:hover,
+.settings-nav button:hover {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .09),
+        inset 0 -1px 0 rgba(0, 0, 0, .08),
+        0 3px 8px -6px rgba(0, 0, 0, .46),
+        0 8px 16px -14px rgba(0, 0, 0, .52);
+}
+
+.header-btn:active,
+.chip:active,
+.icon-btn:active,
+.modal-close:active,
+.search-clear:active,
+.to-top:active,
+.swatch:active,
+.favicon-option:active,
+.segmented button:active,
+.settings-nav button:active {
+    box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, .28),
+        inset 0 -1px 0 rgba(255, 255, 255, .035),
+        0 1px 1px rgba(0, 0, 0, .18);
+}
+
+.toggle-switch::after {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .3),
+        0 1px 3px rgba(0, 0, 0, .35);
+}
+
+.btn-primary {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .28),
+        inset 0 -1px 0 rgba(0, 0, 0, .1),
+        0 8px 18px -13px color-mix(in srgb, var(--accent) 72%, transparent);
+}
+.btn-primary:hover {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .36),
+        inset 0 -1px 0 rgba(0, 0, 0, .08),
+        0 12px 24px -13px color-mix(in srgb, var(--accent) 78%, transparent);
+}
+.btn-primary:active {
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, .24),
+        inset 0 -1px 0 rgba(255, 255, 255, .14),
+        0 2px 4px -3px rgba(0, 0, 0, .34);
+}
+
+.btn-secondary {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .06),
+        inset 0 -1px 0 rgba(0, 0, 0, .12),
+        0 1px 2px rgba(0, 0, 0, .24),
+        0 5px 12px -11px rgba(0, 0, 0, .68);
+}
+.btn-secondary:hover {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .1),
+        inset 0 -1px 0 rgba(0, 0, 0, .08),
+        0 4px 10px -7px rgba(0, 0, 0, .44),
+        0 9px 18px -15px rgba(0, 0, 0, .55);
+}
+.btn-secondary:active {
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, .3),
+        inset 0 -1px 0 rgba(255, 255, 255, .04),
+        0 1px 2px rgba(0, 0, 0, .2);
+}
+
+.btn-danger {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .16),
+        inset 0 -1px 0 rgba(0, 0, 0, .12),
+        0 7px 16px -13px color-mix(in srgb, var(--danger) 56%, transparent);
+}
+.btn-danger:hover {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .24),
+        inset 0 -1px 0 rgba(0, 0, 0, .08),
+        0 10px 22px -13px color-mix(in srgb, var(--danger) 64%, transparent);
+}
+.btn-danger:active {
+    box-shadow:
+        inset 0 2px 5px rgba(0, 0, 0, .28),
+        inset 0 -1px 0 rgba(255, 255, 255, .08),
+        0 2px 4px -3px rgba(0, 0, 0, .3);
+}
+
 /* ---------- footer ---------- */
 
 .site-footer {
@@ -1922,7 +2079,7 @@ kbd {
     height: 40px;
     border: 1px solid var(--line-2);
     border-radius: 5px;
-    background: rgba(16, 20, 17, .88);
+    background: rgba(18, 18, 18, .88);
     color: var(--text-2);
     opacity: 0;
     visibility: hidden;
@@ -2606,7 +2763,7 @@ kbd {
     padding: 9px 13px;
     border: 1px solid var(--line-2);
     border-radius: var(--radius-sm);
-    background: rgba(16, 20, 17, .95);
+    background: rgba(18, 18, 18, .95);
     color: var(--text);
     box-shadow: 0 16px 40px -18px #000;
     backdrop-filter: blur(14px);
@@ -2908,7 +3065,7 @@ html.reduce-motion .client-card { transform: none !important; }
 }
 
 /* ============================================================
-   Motion accents â€” border beam, section reveal, launch feedback
+   Motion accents: border beam, section reveal, launch feedback
    Lightweight plain-CSS adaptations of React Bits-style effects.
    ============================================================ */
 
@@ -3104,6 +3261,1381 @@ html.reduce-motion .spark { display: none; }
     }
 }
 
+/* ============================================================
+   Claymorphism appearance
+   A light, low-noise surface system layered over the standard theme.
+   ============================================================ */
+
+@property --clay-tint {
+    syntax: "<color>";
+    inherits: true;
+    initial-value: #8a5a3b;
+}
+
+html.clay {
+    color-scheme: light;
+    --bg: #eef2e9;
+    --bg-soft: #e8ede3;
+    --panel: #f5f7f1;
+    --panel-2: #edf1e8;
+    --panel-3: #e1e8dc;
+    --text: #263128;
+    --text-2: #536054;
+    --text-3: #7b877b;
+    --line: rgba(49, 65, 52, .11);
+    --line-2: rgba(49, 65, 52, .2);
+    --green: #5f986b;
+    --green-ink: #102015;
+    --danger: #c56e63;
+    --danger-soft: rgba(197, 110, 99, .14);
+    --accent-bright: color-mix(in srgb, var(--accent) 40%, #26332a);
+    --accent-ink: #172018;
+    --accent-soft: color-mix(in srgb, var(--accent) 24%, transparent);
+    --accent-soft-2: color-mix(in srgb, var(--accent) 36%, transparent);
+    --accent-line: color-mix(in srgb, var(--accent) 55%, transparent);
+    --accent-glow: color-mix(in srgb, var(--accent) 34%, transparent);
+    --radius-xs: 10px;
+    --radius-sm: 15px;
+    --radius-md: 21px;
+    --radius-lg: 28px;
+    --clay-card-radius: 26px;
+    --clay-raised:
+        inset 0 3px 2px rgba(255, 255, 255, 1),
+        inset 1px 1px 0 rgba(255, 255, 255, .76),
+        inset 0 -5px 10px rgba(62, 80, 66, .065),
+        0 30px 52px -30px rgba(50, 68, 54, .6),
+        0 14px 24px -18px rgba(50, 68, 54, .36),
+        0 5px 10px -6px rgba(50, 68, 54, .2),
+        0 1px 3px -1px rgba(50, 68, 54, .14);
+    --clay-raised-lg:
+        inset 0 3px 2px rgba(255, 255, 255, 1),
+        inset 1px 1px 0 rgba(255, 255, 255, .85),
+        inset 0 -6px 12px rgba(62, 80, 66, .075),
+        0 40px 68px -34px rgba(48, 66, 52, .66),
+        0 20px 34px -22px rgba(48, 66, 52, .42),
+        0 8px 14px -8px rgba(48, 66, 52, .24),
+        0 2px 4px -2px rgba(48, 66, 52, .16);
+    --clay-card-raised:
+        inset 0 3px 2px rgba(255, 255, 255, 1),
+        inset 1px 1px 0 rgba(255, 255, 255, .78),
+        inset 0 26px 34px -30px color-mix(in srgb, var(--tag-color, var(--accent)) 46%, transparent),
+        inset 0 -6px 12px rgba(62, 80, 66, .07),
+        0 34px 56px -30px rgba(50, 68, 54, .58),
+        0 16px 26px -18px rgba(50, 68, 54, .36),
+        0 6px 11px -6px rgba(50, 68, 54, .2),
+        0 2px 4px -2px rgba(50, 68, 54, .14);
+    --clay-card-raised-hover:
+        inset 0 3px 2px rgba(255, 255, 255, 1),
+        inset 1px 1px 0 rgba(255, 255, 255, .9),
+        inset 0 30px 40px -32px color-mix(in srgb, var(--tag-color, var(--accent)) 58%, transparent),
+        inset 0 -7px 14px rgba(62, 80, 66, .075),
+        0 42px 66px -32px rgba(48, 66, 52, .64),
+        0 20px 32px -20px rgba(48, 66, 52, .42),
+        0 8px 14px -8px rgba(48, 66, 52, .24),
+        0 2px 5px -2px rgba(48, 66, 52, .16);
+    --clay-inset:
+        inset 3px 3px 7px rgba(65, 83, 70, .15),
+        inset -3px -3px 7px rgba(255, 255, 255, .92);
+    --clay-inset-soft:
+        inset 2px 2px 5px rgba(65, 83, 70, .1),
+        inset -2px -2px 5px rgba(255, 255, 255, .74);
+    --clay-tint: #8a5a3b;
+    transition: --clay-tint .55s var(--ease);
+}
+
+/* Claymorphism-only accent identities. Preset labels stay the same,
+   and normal mode keeps its original accent values untouched. */
+html.clay[data-accent="amber"] {
+    --accent: #8a5a3b;
+    --accent-bright: #6b4329;
+    --accent-ink: #fbf4ec;
+    --clay-tint: #8a5a3b;
+}
+
+html.clay[data-accent="amethyst"] {
+    --accent: #7a3f6d;
+    --accent-bright: #5f2f55;
+    --accent-ink: #fbf0f8;
+    --clay-tint: #7a3f6d;
+}
+
+html.clay[data-accent="emerald"] {
+    --accent: #77813c;
+    --accent-bright: #5c642c;
+    --accent-ink: #f7f8ec;
+    --clay-tint: #77813c;
+}
+
+html.clay[data-accent="redstone"] {
+    --accent: #b15c3d;
+    --accent-bright: #8f472d;
+    --accent-ink: #fdf1ea;
+    --clay-tint: #b15c3d;
+}
+
+html.clay[data-accent="mono"] {
+    --accent: #3c3b38;
+    --accent-bright: #2a2926;
+    --accent-ink: #f5f4ef;
+    --clay-tint: #3c3b38;
+}
+
+html.clay[data-accent="ice"] {
+    --accent: #9cc7df;
+    --accent-bright: #3d6a82;
+    --accent-ink: #122630;
+    --clay-tint: #9cc7df;
+}
+
+html.clay body {
+    background:
+        radial-gradient(1100px 680px at 6% -16%, color-mix(in srgb, var(--clay-tint) 22%, transparent), transparent 62%),
+        radial-gradient(900px 620px at 98% 2%, color-mix(in srgb, var(--clay-tint) 12%, transparent), transparent 66%),
+        linear-gradient(180deg,
+            color-mix(in srgb, var(--clay-tint) 5%, #f8faf4) 0%,
+            color-mix(in srgb, var(--clay-tint) 4%, #eef2e9) 50%,
+            color-mix(in srgb, var(--clay-tint) 7%, #e6ede2) 100%);
+    color: var(--text);
+}
+
+html.clay .ambient,
+html.clay .spark-layer {
+    display: none !important;
+}
+
+html.clay .site-header.is-scrolled {
+    background: rgba(247, 249, 243, .86);
+    border-bottom-color: var(--line);
+    box-shadow: 0 12px 28px -26px rgba(54, 72, 58, .5);
+}
+
+html.clay .hero::before,
+html.clay .header-btn-primary::after,
+html.clay .featured-card::after {
+    animation: none;
+    opacity: 0;
+}
+
+html.clay .header-btn-primary {
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 8px 16px -14px var(--accent);
+}
+
+html.clay .eyebrow,
+html.clay .footer-meta .mono,
+html.clay .ranking-count,
+html.clay .ranking-score,
+html.clay .no-results-mark,
+html.clay .no-results .mono,
+html.clay .empty-mark,
+html.clay .toast--favorite .toast-mark,
+html.clay .icon-btn.is-favorite,
+html.clay .wisp-link:hover .wisp-copy-icon,
+html.clay .to-top:hover {
+    color: var(--accent-bright);
+}
+
+html.clay .clay-setting {
+    border-color: var(--accent-line);
+    background: color-mix(in srgb, var(--accent) 7%, var(--panel-2));
+}
+
+html.clay .hacked-cube {
+    color: #a34f44;
+    border-color: rgba(163, 79, 68, .28);
+    background: rgba(197, 110, 99, .1);
+}
+
+html.clay .card-launch,
+html.clay .ranking-row .rank.is-top,
+html.clay .toast--favorite .toast-mark {
+    color: var(--accent-bright);
+}
+
+html.clay .shiny-text {
+    background: none;
+    -webkit-background-clip: initial;
+    background-clip: initial;
+    color: color-mix(in srgb, var(--accent) 50%, #26332a);
+    animation: none;
+}
+
+html.clay .brand-mark {
+    filter: drop-shadow(0 7px 12px rgba(54, 72, 58, .2));
+}
+
+html.clay .hero,
+html.clay .control-panel,
+html.clay .stats-panel,
+html.clay .wisp-panel,
+html.clay .client-column,
+html.clay .results-board .board-group,
+html.clay .client-card,
+html.clay .modal,
+html.clay .settings-section,
+html.clay .confirm-modal,
+html.clay .toast,
+html.clay .to-top,
+html.clay .no-results,
+html.clay .empty-inline,
+html.clay .data-summary > div,
+html.clay .client-info-fact,
+html.clay .client-info-description {
+    border-color: var(--line);
+    background: var(--panel);
+    box-shadow: var(--clay-raised);
+}
+
+html.clay .hero {
+    background:
+        linear-gradient(135deg, color-mix(in srgb, var(--accent) 10%, var(--panel)), var(--panel) 48%, var(--panel-2));
+}
+
+html.clay .hero-panel {
+    border-color: var(--line);
+    background: linear-gradient(160deg, #fafbf6, var(--panel-2));
+    box-shadow: var(--clay-raised);
+}
+
+html.clay .hero-panel::after {
+    background-image:
+        linear-gradient(rgba(49, 65, 52, .035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(49, 65, 52, .035) 1px, transparent 1px);
+}
+
+html.clay .hero-cube {
+    filter: drop-shadow(0 16px 28px rgba(54, 72, 58, .18));
+}
+
+html.clay .featured-card {
+    padding: 24px;
+    border: 1px solid rgba(255, 255, 255, .82);
+    border-top-color: rgba(255, 255, 255, 1);
+    border-bottom-color: rgba(65, 83, 70, .1);
+    border-radius: 30px;
+    background:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, .8) 0%,
+            rgba(255, 255, 255, .18) 12%,
+            rgba(255, 255, 255, 0) 28%),
+        radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--card-accent, var(--accent)) 13%, transparent), transparent 60%),
+        linear-gradient(155deg, color-mix(in srgb, var(--card-accent, var(--accent)) 10%, var(--panel)), var(--panel) 62%);
+    box-shadow:
+        var(--clay-raised-lg),
+        inset 0 36px 46px -44px color-mix(in srgb, var(--card-accent, var(--accent)) 40%, transparent);
+}
+
+html.clay .featured-card:hover {
+    border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 36%, #ffffff);
+    box-shadow:
+        var(--clay-raised-lg),
+        inset 0 42px 54px -46px color-mix(in srgb, var(--card-accent, var(--accent)) 52%, transparent),
+        0 0 44px -28px var(--card-accent, var(--accent));
+}
+
+html.clay .featured-name {
+    letter-spacing: -.04em;
+}
+
+html.clay .featured-cta {
+    padding: 9px 15px;
+    border-radius: 999px;
+    box-shadow: var(--clay-inset-soft);
+}
+
+html.clay .featured-ghost {
+    -webkit-text-stroke-color: rgba(49, 65, 52, .1);
+}
+
+html.clay .featured-cta {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+}
+
+html.clay .featured-card:hover .featured-cta {
+    border-color: color-mix(in srgb, var(--card-accent, var(--accent)) 55%, transparent);
+    background: color-mix(in srgb, var(--card-accent, var(--accent)) 18%, transparent);
+}
+
+html.clay .recommended-grid { gap: 16px; }
+html.clay .client-columns { gap: 16px; }
+html.clay .client-list { gap: 11px; }
+html.clay .client-column-content { gap: 11px; padding: 12px; }
+html.clay .client-column { border-radius: var(--radius-lg); }
+
+html.clay .client-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+        "tag actions"
+        "title title"
+        "desc desc"
+        "launch launch";
+    align-content: start;
+    align-items: start;
+    gap: 0;
+    padding: 15px 16px;
+    border: 1px solid rgba(255, 255, 255, .72);
+    border-top-color: rgba(255, 255, 255, .98);
+    border-bottom-color: rgba(65, 83, 70, .1);
+    border-radius: var(--clay-card-radius);
+    background:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, .92) 0%,
+            rgba(255, 255, 255, .3) 9%,
+            rgba(255, 255, 255, 0) 22%),
+        radial-gradient(140% 90% at 100% 0%, color-mix(in srgb, var(--tag-color, var(--accent)) 10%, transparent), transparent 58%),
+        linear-gradient(165deg, #fdfefa 0%, #f7f9f3 54%, #eef3e9 100%);
+    box-shadow: var(--clay-card-raised);
+    transition: border-color var(--dur) var(--ease), background var(--dur) var(--ease),
+        transform var(--dur) var(--ease), box-shadow var(--dur) var(--ease), border-radius .48s var(--ease);
+}
+
+html.clay .client-card::before {
+    background: radial-gradient(200px circle at var(--mx, 50%) var(--my, 0%), var(--accent-soft), transparent 72%);
+}
+
+html.clay .client-card::after {
+    content: "";
+    position: absolute;
+    inset: auto -22% -46% auto;
+    z-index: 0;
+    width: 62%;
+    height: 72%;
+    border-radius: 50%;
+    pointer-events: none;
+    background: radial-gradient(circle, color-mix(in srgb, var(--tag-color, var(--accent)) 16%, transparent), transparent 68%);
+    opacity: .55;
+    transition: opacity var(--dur) var(--ease);
+}
+
+html.clay .client-card:hover {
+    --lift: -3px;
+    border-color: rgba(255, 255, 255, .98);
+    border-bottom-color: rgba(65, 83, 70, .12);
+    background:
+        linear-gradient(180deg,
+            rgba(255, 255, 255, 1) 0%,
+            rgba(255, 255, 255, .38) 9%,
+            rgba(255, 255, 255, 0) 22%),
+        radial-gradient(140% 90% at 100% 0%, color-mix(in srgb, var(--tag-color, var(--accent)) 15%, transparent), transparent 58%),
+        linear-gradient(165deg, #ffffff 0%, #f9fbf5 54%, #f1f5ec 100%);
+    box-shadow: var(--clay-card-raised-hover);
+}
+
+html.clay .client-card:hover::after { opacity: .8; }
+
+html.clay .client-card-top { display: contents; }
+
+html.clay .client-card-title {
+    grid-area: title;
+    min-width: 0;
+    margin-top: 10px;
+    padding: 0;
+}
+
+html.clay .client-card-name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    white-space: normal;
+    text-overflow: clip;
+    font-size: 16px;
+    font-weight: 650;
+    line-height: 1.16;
+    letter-spacing: -.038em;
+}
+
+html.clay .client-card-version {
+    display: block;
+    margin-top: 4px;
+    font-size: 9px;
+    letter-spacing: .08em;
+    color: var(--text-2);
+}
+
+html.clay .client-card .card-actions {
+    grid-area: actions;
+    align-self: start;
+    justify-self: end;
+    gap: 2px;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel-2);
+    box-shadow: var(--clay-inset-soft);
+    opacity: 1;
+}
+
+html.clay .client-card .icon-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 999px;
+}
+
+html.clay .client-card-desc {
+    grid-area: desc;
+    margin-top: 8px;
+    color: var(--text-2);
+    font-size: 11.5px;
+    line-height: 1.5;
+}
+
+html.clay .client-card-foot {
+    display: contents;
+}
+
+html.clay .client-tag {
+    grid-area: tag;
+    justify-self: start;
+    align-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    padding: 4px 9px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel-2);
+    box-shadow: var(--clay-inset-soft);
+    font-size: 8px;
+    letter-spacing: .12em;
+    color: var(--text-2);
+}
+
+html.clay .client-tag::before {
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 2px;
+    background: var(--tag-color, var(--accent));
+}
+
+html.clay .client-card .card-launch {
+    grid-area: launch;
+    justify-self: stretch;
+    justify-content: center;
+    width: 100%;
+    margin-top: 13px;
+    gap: 7px;
+    padding: 9px 14px;
+    border: 1px solid var(--accent-line);
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+    font-size: 9px;
+}
+
+html.clay .client-card:hover .card-launch {
+    gap: 10px;
+    border-color: transparent;
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+html.clay .client-card[data-category="vanilla"] { --tag-color: var(--green); }
+html.clay .client-card[data-category="modded"] { --tag-color: var(--accent); }
+html.clay .client-card[data-category="hacked"] { --tag-color: var(--danger); }
+
+html.clay .client-card.is-recent {
+    grid-template-areas:
+        "tag actions"
+        "title title"
+        "launch launch";
+    padding: 12px 13px;
+    border-radius: 18px;
+}
+
+html.clay .client-card.is-recent .client-card-title { margin-top: 7px; }
+
+html.clay .client-card.is-recent .client-card-name {
+    -webkit-line-clamp: 1;
+    font-size: 13px;
+}
+
+html.clay .client-card.is-recent .client-card .card-actions,
+html.clay .client-card.is-recent .card-actions {
+    padding: 2px;
+}
+
+html.clay .client-card.is-recent .icon-btn {
+    width: 22px;
+    height: 22px;
+}
+
+html.clay .client-card.is-recent .card-launch {
+    margin-top: 8px;
+    padding: 6px 12px;
+    font-size: 8px;
+}
+
+html.clay .client-card.is-favorite {
+    border-color: var(--accent-line);
+}
+
+html.clay .client-card.is-favorite::after {
+    background: transparent;
+}
+
+html.clay[data-cards="flat"] .client-card {
+    background: var(--panel-2);
+    box-shadow: var(--clay-inset-soft);
+}
+
+html.clay[data-cards="flat"] .client-card:hover {
+    background: var(--panel);
+    box-shadow: var(--clay-inset-soft);
+}
+
+html.clay[data-cards="glow"] .client-card:hover {
+    box-shadow: var(--clay-card-raised-hover), 0 0 0 1px var(--accent-line), 0 0 44px -18px var(--accent-glow);
+}
+
+html.clay[data-density="compact"] .client-card {
+    padding: 13px 14px;
+}
+
+html.clay[data-density="compact"] .client-card-name { font-size: 14px; }
+html.clay[data-density="compact"] .client-card-desc { display: none; }
+html.clay[data-density="compact"] .client-card .card-launch { margin-top: 9px; padding: 7px 12px; }
+
+html.clay .tag,
+html.clay .wisp-link,
+html.clay .search-shell,
+html.clay .search-shell:focus-within,
+html.clay .text-input,
+html.clay .segmented,
+html.clay .swatch,
+html.clay .favicon-option,
+html.clay .settings-nav,
+html.clay .modal-foot,
+html.clay .client-column-foot,
+html.clay .client-column-heading,
+html.clay .search-kbd,
+html.clay .search-clear,
+html.clay .count-pill,
+html.clay .chip-count,
+html.clay .modal-close,
+html.clay .favicon-tile {
+    border-color: var(--line);
+    background: var(--panel-2);
+    box-shadow: var(--clay-inset);
+}
+
+html.clay .search-shell:focus-within {
+    border-color: var(--accent-line);
+    box-shadow: var(--clay-inset), 0 0 0 3px var(--accent-soft);
+}
+
+html.clay .stats-modal-summary {
+    background: var(--line);
+}
+
+html.clay .stats-modal-summary > div {
+    background: var(--panel);
+}
+
+html.clay .header-btn:hover,
+html.clay .chip:hover,
+html.clay .select-wrap:hover,
+html.clay .icon-btn:hover,
+html.clay .modal-close:hover,
+html.clay .settings-nav button:hover,
+html.clay .swatch:hover,
+html.clay .favicon-option:hover,
+html.clay .search-clear:hover,
+html.clay .btn-secondary:hover {
+    background: var(--panel-3);
+    color: var(--text);
+}
+
+html.clay .btn-primary {
+    border-color: var(--accent-line);
+    background: var(--accent);
+    color: var(--accent-ink);
+    box-shadow: 0 10px 18px -14px color-mix(in srgb, var(--accent) 62%, transparent), inset 0 1px 0 rgba(255, 255, 255, .7);
+}
+
+html.clay .btn-primary:hover {
+    border-color: var(--accent-bright);
+    background: var(--accent-bright);
+    color: #fbfaf6;
+}
+
+html.clay .btn-secondary {
+    border-color: var(--line-2);
+    background: var(--panel-2);
+    color: var(--text-2);
+    box-shadow: var(--clay-inset);
+}
+
+html.clay .btn-secondary.is-favorite {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+}
+
+html.clay .btn-danger {
+    border-color: color-mix(in srgb, var(--danger) 42%, transparent);
+    background: var(--danger-soft);
+    color: #9d4f47;
+}
+
+html.clay .btn-danger:hover {
+    border-color: var(--danger);
+    background: color-mix(in srgb, var(--danger) 22%, transparent);
+    color: #7e3d36;
+}
+
+/* Raised clay controls: upper-edge gloss, directional drop, inset press. */
+
+html.clay .header-btn,
+html.clay .chip,
+html.clay .select-wrap,
+html.clay .icon-btn,
+html.clay .modal-close,
+html.clay .search-clear,
+html.clay .swatch,
+html.clay .favicon-option,
+html.clay .segmented button,
+html.clay .settings-nav button {
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, .9),
+        inset 1px 1px 0 rgba(255, 255, 255, .55),
+        inset 0 -3px 6px rgba(62, 80, 66, .055),
+        0 8px 14px -11px rgba(54, 72, 58, .4),
+        0 2px 4px -2px rgba(54, 72, 58, .16);
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+        background var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+        transform var(--dur) var(--ease);
+}
+
+html.clay .header-btn:hover,
+html.clay .chip:hover,
+html.clay .select-wrap:hover,
+html.clay .icon-btn:hover,
+html.clay .modal-close:hover,
+html.clay .search-clear:hover,
+html.clay .swatch:hover,
+html.clay .favicon-option:hover,
+html.clay .segmented button:hover,
+html.clay .settings-nav button:hover {
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, .98),
+        inset 1px 1px 0 rgba(255, 255, 255, .68),
+        inset 0 -3px 6px rgba(62, 80, 66, .045),
+        0 11px 18px -12px rgba(54, 72, 58, .46),
+        0 3px 6px -3px rgba(54, 72, 58, .2);
+}
+
+html.clay .header-btn:active,
+html.clay .chip:active,
+html.clay .icon-btn:active,
+html.clay .modal-close:active,
+html.clay .search-clear:active,
+html.clay .swatch:active,
+html.clay .favicon-option:active,
+html.clay .segmented button:active,
+html.clay .settings-nav button:active {
+    transform: translateY(1px);
+    box-shadow:
+        inset 0 3px 6px rgba(62, 80, 66, .17),
+        inset 0 -1px 0 rgba(255, 255, 255, .78),
+        0 3px 6px -5px rgba(54, 72, 58, .24);
+}
+
+html.clay .btn-primary {
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, .9),
+        inset 1px 1px 0 rgba(255, 255, 255, .5),
+        inset 0 -3px 6px color-mix(in srgb, var(--accent) 24%, transparent),
+        0 12px 20px -13px color-mix(in srgb, var(--accent) 66%, transparent),
+        0 4px 8px -5px rgba(54, 72, 58, .24);
+    transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+        background var(--dur) var(--ease), box-shadow var(--dur) var(--ease),
+        transform var(--dur) var(--ease);
+}
+
+html.clay .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, 1),
+        inset 1px 1px 0 rgba(255, 255, 255, .62),
+        inset 0 -3px 7px color-mix(in srgb, var(--accent) 28%, transparent),
+        0 16px 26px -14px color-mix(in srgb, var(--accent) 74%, transparent),
+        0 5px 10px -6px rgba(54, 72, 58, .26);
+}
+
+html.clay .btn-primary:active {
+    transform: translateY(1px);
+    box-shadow:
+        inset 0 3px 6px color-mix(in srgb, var(--accent) 38%, rgba(54, 72, 58, .18)),
+        inset 0 -1px 0 rgba(255, 255, 255, .55),
+        0 4px 8px -6px rgba(54, 72, 58, .26);
+}
+
+html.clay .btn-secondary {
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, .96),
+        inset 1px 1px 0 rgba(255, 255, 255, .58),
+        inset 0 -3px 6px rgba(62, 80, 66, .05),
+        0 9px 15px -12px rgba(54, 72, 58, .4),
+        0 3px 6px -4px rgba(54, 72, 58, .18);
+}
+
+html.clay .btn-secondary:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, 1),
+        inset 1px 1px 0 rgba(255, 255, 255, .7),
+        inset 0 -3px 6px rgba(62, 80, 66, .04),
+        0 12px 20px -13px rgba(54, 72, 58, .46),
+        0 4px 8px -5px rgba(54, 72, 58, .2);
+}
+
+html.clay .btn-secondary:active {
+    transform: translateY(1px);
+    box-shadow:
+        inset 0 3px 6px rgba(62, 80, 66, .17),
+        inset 0 -1px 0 rgba(255, 255, 255, .8),
+        0 3px 6px -5px rgba(54, 72, 58, .22);
+}
+
+html.clay .btn-danger {
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, .84),
+        inset 1px 1px 0 rgba(255, 255, 255, .42),
+        inset 0 -3px 6px color-mix(in srgb, var(--danger) 16%, transparent),
+        0 9px 16px -12px color-mix(in srgb, var(--danger) 58%, transparent),
+        0 3px 6px -4px rgba(120, 58, 50, .18);
+}
+
+html.clay .btn-danger:hover {
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, .95),
+        inset 1px 1px 0 rgba(255, 255, 255, .52),
+        inset 0 -3px 6px color-mix(in srgb, var(--danger) 20%, transparent),
+        0 12px 22px -13px color-mix(in srgb, var(--danger) 66%, transparent),
+        0 4px 8px -5px rgba(120, 58, 50, .2);
+}
+
+html.clay .btn-danger:active {
+    transform: translateY(1px);
+    box-shadow:
+        inset 0 3px 6px color-mix(in srgb, var(--danger) 30%, rgba(120, 58, 50, .2)),
+        inset 0 -1px 0 rgba(255, 255, 255, .55),
+        0 3px 6px -5px rgba(120, 58, 50, .2);
+}
+
+html.clay .card-launch {
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, .74),
+        inset 1px 1px 0 rgba(255, 255, 255, .4),
+        inset 0 -2px 4px color-mix(in srgb, var(--accent) 14%, transparent),
+        0 7px 12px -10px color-mix(in srgb, var(--accent) 55%, transparent);
+    transition: gap var(--dur) var(--ease), color var(--dur) var(--ease),
+        background var(--dur) var(--ease), border-color var(--dur) var(--ease),
+        box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+
+html.clay .client-card:hover .card-launch {
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, .52),
+        inset 0 -2px 4px rgba(23, 32, 24, .1),
+        0 10px 16px -10px color-mix(in srgb, var(--accent) 68%, transparent);
+}
+
+html.clay .client-card:active .card-launch {
+    transform: translateY(1px);
+    box-shadow:
+        inset 0 3px 6px color-mix(in srgb, var(--accent-ink) 20%, transparent),
+        inset 0 -1px 0 rgba(255, 255, 255, .35),
+        0 2px 4px -3px rgba(54, 72, 58, .24);
+}
+
+html.clay .overlay {
+    background: rgba(44, 58, 47, .34);
+}
+
+html.clay .confirm-layer {
+    background: rgba(44, 58, 47, .32);
+}
+
+html.clay .modal,
+html.clay .confirm-modal {
+    background: var(--panel);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, .95),
+        0 36px 80px -36px rgba(46, 63, 50, .55),
+        0 8px 22px -16px rgba(46, 63, 50, .3);
+}
+
+html.clay .settings-section {
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: var(--panel-2);
+    box-shadow: var(--clay-inset-soft);
+}
+
+html.clay .settings-nav {
+    padding: 16px 12px;
+}
+
+html.clay .settings-nav button {
+    padding: 10px 13px;
+}
+
+html.clay .settings-nav button.is-active {
+    box-shadow: var(--clay-inset-soft);
+}
+
+html.clay .modal {
+    border-radius: 30px;
+}
+
+html.clay .modal-head {
+    padding: 24px 24px 18px;
+}
+
+html.clay .modal-foot {
+    padding: 16px 24px;
+}
+
+html.clay .settings-layout {
+    border-top-color: var(--line);
+}
+
+html.clay .settings-nav button.is-active,
+html.clay .segmented button.is-active,
+html.clay .swatch.is-active,
+html.clay .chip.is-active,
+html.clay .favicon-option:has(input:checked) {
+    border-color: var(--accent-line);
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+}
+
+html.clay .toggle-switch {
+    border-color: var(--line-2);
+    background: rgba(49, 65, 52, .12);
+    box-shadow: var(--clay-inset);
+}
+
+html.clay .toggle-switch::after {
+    background: var(--text-3);
+    box-shadow: 0 2px 5px rgba(49, 65, 52, .2);
+}
+
+html.clay .setting-row input:checked + .toggle-switch {
+    border-color: var(--accent-line);
+    background: var(--accent-soft-2);
+}
+
+html.clay .setting-row input:checked + .toggle-switch::after {
+    background: var(--accent);
+}
+
+html.clay .toast {
+    background: var(--panel);
+    box-shadow: var(--clay-raised);
+}
+
+html.clay .toast-mark {
+    background: var(--accent-soft);
+    color: var(--accent-bright);
+}
+
+html.clay .toast--success .toast-mark {
+    background: color-mix(in srgb, var(--green) 18%, transparent);
+    color: var(--green);
+}
+
+html.clay .toast--danger .toast-mark {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+html.clay .toast--info .toast-mark {
+    background: rgba(91, 155, 182, .14);
+    color: #467b8e;
+}
+
+html.clay .site-footer {
+    background: color-mix(in srgb, var(--panel) 62%, transparent);
+}
+
+html.clay kbd {
+    border-color: var(--line-2);
+    background: var(--panel-2);
+    box-shadow: var(--clay-inset);
+}
+
+html.clay .to-top {
+    background: var(--panel);
+}
+
+html.clay ::selection {
+    background: var(--accent);
+    color: var(--accent-ink);
+}
+
+html.clay * {
+    scrollbar-color: rgba(49, 65, 52, .26) transparent;
+}
+
+html.clay *::-webkit-scrollbar-thumb {
+    background: rgba(49, 65, 52, .24);
+}
+
+html.clay *::-webkit-scrollbar-thumb:hover {
+    background: rgba(49, 65, 52, .38);
+}
+
+/* ---------- compact clay introduction ---------- */
+
+html.clay .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+    margin-top: 18px;
+    padding: 15px 20px 16px;
+    border-radius: var(--radius-md);
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, .82) 0%, rgba(255, 255, 255, 0) 44%),
+        linear-gradient(135deg, color-mix(in srgb, var(--accent) 8%, var(--panel)), var(--panel) 62%);
+    box-shadow: var(--clay-raised);
+}
+
+html.clay .hero::after,
+html.clay .hero-panel,
+html.clay .hero-cube {
+    display: none;
+}
+
+html.clay .hero .eyebrow {
+    font-size: 8px;
+    letter-spacing: .16em;
+    opacity: .8;
+}
+
+html.clay .hero h1 {
+    max-width: none;
+    margin-top: 7px;
+    font-size: clamp(20px, 2.6vw, 27px);
+    font-weight: 600;
+    line-height: 1.16;
+    letter-spacing: -.04em;
+    text-wrap: balance;
+}
+
+html.clay .hero h1 br { display: none; }
+
+html.clay .hero-dim {
+    color: var(--text-2);
+    font-weight: 500;
+}
+
+html.clay .hero-lede {
+    display: none;
+}
+
+html.clay .hero-tags {
+    margin-top: 10px;
+    gap: 6px;
+}
+
+/* ---------- clay accent swatches ---------- */
+
+html.clay .swatch[data-accent-option="amber"] .swatch-dot { --sw: #8a5a3b !important; }
+html.clay .swatch[data-accent-option="amethyst"] .swatch-dot { --sw: #7a3f6d !important; }
+html.clay .swatch[data-accent-option="emerald"] .swatch-dot { --sw: #77813c !important; }
+html.clay .swatch[data-accent-option="redstone"] .swatch-dot { --sw: #b15c3d !important; }
+html.clay .swatch[data-accent-option="mono"] .swatch-dot { --sw: #3c3b38 !important; }
+html.clay .swatch[data-accent-option="ice"] .swatch-dot { --sw: #9cc7df !important; }
+
+html.clay.reduce-motion {
+    transition: none;
+}
+
+/* ============================================================
+   Appearance switching: shape, depth, and surface handoff
+   ============================================================ */
+
+html.theme-switching body {
+    transition: background-color .5s var(--ease), color .5s var(--ease);
+}
+
+html.theme-switching .client-card,
+html.theme-switching .featured-card,
+html.theme-switching .client-column,
+html.theme-switching .hero,
+html.theme-switching .hero-panel,
+html.theme-switching .control-panel,
+html.theme-switching .stats-panel,
+html.theme-switching .wisp-panel,
+html.theme-switching .results-board .board-group,
+html.theme-switching .modal,
+html.theme-switching .confirm-modal,
+html.theme-switching .settings-section {
+    transition:
+        border-color .5s var(--ease),
+        border-radius .5s var(--ease),
+        box-shadow .5s var(--ease),
+        background-color .5s var(--ease),
+        color .5s var(--ease);
+}
+
+/* ============================================================
+   Button-to-panel geometry morph
+   ============================================================ */
+
+.panel-measure {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+}
+
+.panel-morphing {
+    position: absolute !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: none !important;
+    max-height: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+    overflow: hidden !important;
+    transition: none !important;
+    will-change: left, top, width, height, border-radius;
+}
+
+.panel-morph-stage {
+    position: absolute;
+    box-sizing: border-box;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    pointer-events: none;
+    will-change: opacity;
+}
+
+.overlay.panel-morph-closing,
+.confirm-layer.panel-morph-closing {
+    visibility: visible !important;
+    pointer-events: none !important;
+    transition: none !important;
+}
+
+html.clay .featured-cta {
+    transition: background var(--dur) var(--ease), border-color var(--dur) var(--ease),
+        gap var(--dur) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, .9),
+        inset 1px 1px 0 rgba(255, 255, 255, .5),
+        inset 0 -2px 4px color-mix(in srgb, var(--accent) 16%, transparent),
+        0 8px 14px -12px color-mix(in srgb, var(--accent) 48%, transparent);
+}
+
+html.clay .featured-card:hover .featured-cta {
+    transform: translateY(-1px);
+    box-shadow:
+        inset 0 2px 1px rgba(255, 255, 255, 1),
+        inset 1px 1px 0 rgba(255, 255, 255, .6),
+        inset 0 -2px 5px color-mix(in srgb, var(--accent) 20%, transparent),
+        0 12px 19px -12px color-mix(in srgb, var(--accent) 62%, transparent);
+}
+
+html.clay .featured-cta:active {
+    transform: translateY(1px);
+    box-shadow:
+        inset 0 3px 6px color-mix(in srgb, var(--accent) 30%, transparent),
+        inset 0 -1px 0 rgba(255, 255, 255, .55),
+        0 3px 7px -6px rgba(54, 72, 58, .24);
+}
+
+
+/* ============================================================
+   v3.3.3 Claymorphism: inflated sculpted material
+   Layered last so it refines every clay surface through shared tokens.
+   ============================================================ */
+
+html.clay {
+    --radius-xs: 14px;
+    --radius-sm: 20px;
+    --radius-md: 30px;
+    --radius-lg: 40px;
+    --clay-card-radius: 32px;
+    --clay-shade: color-mix(in srgb, var(--clay-tint) 16%, rgba(52, 68, 56, .2));
+    --clay-glow: color-mix(in srgb, var(--clay-tint) 30%, rgba(50, 68, 54, .5));
+    --panel: color-mix(in srgb, var(--clay-tint) 3%, #f7f9f3);
+    --panel-2: color-mix(in srgb, var(--clay-tint) 6%, #eaefe5);
+    --panel-3: color-mix(in srgb, var(--clay-tint) 9%, #dde5d7);
+    --clay-raised:
+        inset 0 9px 12px -3px rgba(255, 255, 255, .95),
+        inset 5px 0 9px -5px rgba(255, 255, 255, .8),
+        inset 0 -12px 18px -6px var(--clay-shade),
+        0 26px 38px -22px var(--clay-glow),
+        0 10px 16px -10px rgba(50, 68, 54, .32),
+        0 2px 3px rgba(50, 68, 54, .1);
+    --clay-raised-lg:
+        inset 0 12px 16px -4px rgba(255, 255, 255, .98),
+        inset 6px 0 11px -6px rgba(255, 255, 255, .85),
+        inset 0 -18px 26px -8px var(--clay-shade),
+        0 38px 56px -28px var(--clay-glow),
+        0 16px 26px -14px rgba(50, 68, 54, .36),
+        0 3px 5px rgba(50, 68, 54, .12);
+    --clay-card-raised:
+        inset 0 10px 13px -3px rgba(255, 255, 255, .97),
+        inset 5px 0 9px -5px rgba(255, 255, 255, .8),
+        inset 0 -13px 20px -7px color-mix(in srgb, var(--tag-color, var(--accent)) 24%, rgba(52, 68, 56, .16)),
+        0 28px 40px -24px color-mix(in srgb, var(--tag-color, var(--accent)) 42%, rgba(50, 68, 54, .5)),
+        0 10px 16px -10px rgba(50, 68, 54, .3),
+        0 2px 3px rgba(50, 68, 54, .1);
+    --clay-card-raised-hover:
+        inset 0 12px 15px -3px rgba(255, 255, 255, 1),
+        inset 6px 0 10px -5px rgba(255, 255, 255, .9),
+        inset 0 -15px 22px -7px color-mix(in srgb, var(--tag-color, var(--accent)) 30%, rgba(52, 68, 56, .16)),
+        0 38px 52px -26px color-mix(in srgb, var(--tag-color, var(--accent)) 52%, rgba(50, 68, 54, .5)),
+        0 14px 22px -12px rgba(50, 68, 54, .34),
+        0 3px 4px rgba(50, 68, 54, .12);
+    --clay-inset:
+        inset 4px 5px 9px rgba(62, 80, 66, .17),
+        inset -4px -4px 8px rgba(255, 255, 255, .95),
+        0 1px 0 rgba(255, 255, 255, .8);
+    --clay-inset-soft:
+        inset 3px 3px 6px rgba(62, 80, 66, .13),
+        inset -3px -3px 6px rgba(255, 255, 255, .85);
+    --clay-well:
+        inset 8px 10px 18px -4px rgba(62, 80, 66, .2),
+        inset -6px -6px 14px -4px rgba(255, 255, 255, .9),
+        0 1px 0 rgba(255, 255, 255, .85);
+}
+
+/* Layout: the introduction is gone, so the page opens straight on the controls. */
+html.clay .hero { display: none; }
+html.clay .page { padding-top: 26px; }
+html.clay .control-panel { margin-top: 0; }
+
+/* Control tray: one fat inflated slab holding pill controls. */
+html.clay .control-panel {
+    gap: 16px;
+    padding: 18px;
+    border-radius: 44px;
+    border-color: rgba(255, 255, 255, .7);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 40%), var(--panel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+html.clay .search-shell { border-radius: 999px; padding-inline: 8px; box-shadow: var(--clay-well); background: var(--panel-2); }
+html.clay .search-shell:focus-within { box-shadow: var(--clay-well), 0 0 0 4px var(--accent-soft); }
+html.clay .chip,
+html.clay .select-wrap,
+html.clay .header-btn,
+html.clay .segmented,
+html.clay .segmented button { border-radius: 999px; }
+html.clay .chip,
+html.clay .select-wrap {
+    border-color: rgba(255, 255, 255, .8);
+    background: linear-gradient(180deg, #fff, var(--panel) 70%);
+    box-shadow:
+        inset 0 5px 7px -2px rgba(255, 255, 255, .95),
+        inset 0 -7px 10px -4px var(--clay-shade),
+        0 10px 16px -10px var(--clay-glow),
+        0 2px 3px rgba(50, 68, 54, .1);
+}
+html.clay .chip.is-active {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 12%, #fff), var(--accent-soft));
+    box-shadow:
+        inset 0 5px 8px -2px rgba(255, 255, 255, .9),
+        inset 0 -8px 12px -4px color-mix(in srgb, var(--accent) 38%, transparent),
+        0 10px 16px -10px var(--accent);
+}
+html.clay .chip:active,
+html.clay .select-wrap:active { box-shadow: var(--clay-inset-soft); }
+html.clay .chip-count,
+html.clay .count-pill,
+html.clay .category-count { border-radius: 999px; box-shadow: var(--clay-inset-soft); }
+
+/* Stats: five separate pillows instead of one ruled strip. */
+html.clay .stats-panel {
+    gap: 16px;
+    margin-top: 22px;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    box-shadow: none;
+}
+html.clay .stat-cell,
+html.clay .stat-cell:last-child {
+    padding: 20px 22px 19px;
+    border: 1px solid rgba(255, 255, 255, .75);
+    border-radius: 34px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 45%), var(--panel);
+    box-shadow: var(--clay-raised);
+}
+html.clay .stat-cell:hover { background: linear-gradient(180deg, #fff, var(--panel)); }
+
+/* Featured: oversized soft pillows. */
+html.clay .recommended-grid { gap: 22px; }
+html.clay .featured-card {
+    padding: 28px 28px 26px;
+    border-radius: 48px;
+    border-color: rgba(255, 255, 255, .85);
+    background:
+        radial-gradient(90% 60% at 18% 0%, rgba(255, 255, 255, .85), transparent 60%),
+        radial-gradient(120% 90% at 100% 100%, color-mix(in srgb, var(--card-accent, var(--accent)) 22%, transparent), transparent 62%),
+        linear-gradient(160deg, color-mix(in srgb, var(--card-accent, var(--accent)) 9%, #fff), var(--panel) 70%);
+    box-shadow:
+        inset 0 14px 18px -5px rgba(255, 255, 255, .98),
+        inset 7px 0 12px -7px rgba(255, 255, 255, .9),
+        inset 0 -22px 30px -10px color-mix(in srgb, var(--card-accent, var(--accent)) 34%, rgba(52, 68, 56, .12)),
+        0 40px 56px -30px color-mix(in srgb, var(--card-accent, var(--accent)) 55%, rgba(50, 68, 54, .5)),
+        0 16px 24px -14px rgba(50, 68, 54, .34),
+        0 3px 5px rgba(50, 68, 54, .12);
+}
+html.clay .featured-card:hover {
+    box-shadow:
+        inset 0 16px 20px -5px #fff,
+        inset 7px 0 12px -7px rgba(255, 255, 255, .95),
+        inset 0 -24px 32px -10px color-mix(in srgb, var(--card-accent, var(--accent)) 42%, rgba(52, 68, 56, .12)),
+        0 50px 66px -30px color-mix(in srgb, var(--card-accent, var(--accent)) 62%, rgba(50, 68, 54, .5)),
+        0 20px 30px -14px rgba(50, 68, 54, .36),
+        0 3px 5px rgba(50, 68, 54, .12);
+}
+html.clay .featured-badge {
+    padding: 7px 13px;
+    border-radius: 999px;
+    box-shadow:
+        inset 0 3px 3px rgba(255, 255, 255, .55),
+        inset 0 -4px 6px rgba(0, 0, 0, .16),
+        0 8px 12px -8px var(--card-accent);
+}
+html.clay .featured-cta { padding: 11px 18px; border-radius: 999px; }
+
+/* Wisp panel */
+html.clay .wisp-panel { border-radius: 44px; padding: 26px; border-color: rgba(255, 255, 255, .75); background: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 40%), var(--panel); box-shadow: var(--clay-raised-lg); }
+html.clay .wisp-link { border-radius: 999px; box-shadow: var(--clay-inset); }
+html.clay .wisp-link:hover { box-shadow: var(--clay-inset), 0 0 0 3px var(--accent-soft); }
+
+/* Browse columns: recessed wells that cradle raised cards. */
+html.clay .client-columns { gap: 22px; }
+html.clay .client-column {
+    border-radius: 48px;
+    border-color: rgba(255, 255, 255, .6);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--clay-tint) 7%, #e6ece1), var(--panel-2));
+    box-shadow: var(--clay-well);
+}
+html.clay .client-column-heading {
+    margin: 12px 12px 0;
+    padding: 12px 16px;
+    border: 1px solid rgba(255, 255, 255, .8);
+    border-radius: 999px;
+    background: linear-gradient(180deg, #fff, var(--panel) 80%);
+    box-shadow: var(--clay-raised);
+}
+html.clay .client-column-foot {
+    margin: 0 12px 12px;
+    padding: 10px 18px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    box-shadow: none;
+}
+html.clay .client-column-content { padding: 16px 14px; gap: 16px; }
+html.clay .column-cube {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    box-shadow:
+        inset 0 4px 5px -1px rgba(255, 255, 255, .95),
+        inset 0 -6px 8px -2px currentColor,
+        0 8px 12px -8px currentColor;
+}
+html.clay .vanilla-cube { background: color-mix(in srgb, var(--green) 20%, #fff); }
+html.clay .modded-cube { background: color-mix(in srgb, var(--accent) 18%, #fff); }
+html.clay .hacked-cube { background: color-mix(in srgb, var(--danger) 20%, #fff); }
+
+/* Client cards: puffy pillows with a glossy dome highlight. */
+html.clay .client-card { padding: 20px 20px 18px; border-radius: var(--clay-card-radius); }
+html.clay .client-card.is-recent { padding: 14px 16px; border-radius: 26px; }
+html.clay .client-card-name { font-size: 17px; }
+html.clay .client-card .card-launch {
+    padding: 11px 16px;
+    border-color: transparent;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 16%, #fff), color-mix(in srgb, var(--accent) 30%, var(--panel)));
+    box-shadow:
+        inset 0 4px 5px -1px rgba(255, 255, 255, .9),
+        inset 0 -6px 9px -3px color-mix(in srgb, var(--accent) 40%, transparent),
+        0 10px 14px -9px var(--accent);
+}
+html.clay .client-card:hover .card-launch {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 82%, #fff), var(--accent));
+    box-shadow:
+        inset 0 4px 5px -1px rgba(255, 255, 255, .55),
+        inset 0 -6px 9px -3px rgba(0, 0, 0, .22),
+        0 14px 18px -10px var(--accent);
+}
+html.clay .client-card:active { --lift: 0px; box-shadow: var(--clay-inset-soft); }
+
+/* Buttons share the same inflated gradient. */
+html.clay .btn-primary,
+html.clay .btn-secondary,
+html.clay .btn-danger,
+html.clay .header-btn { border-radius: 999px; }
+html.clay .btn-primary {
+    background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 78%, #fff), var(--accent));
+    box-shadow:
+        inset 0 5px 6px -1px rgba(255, 255, 255, .6),
+        inset 0 -8px 11px -3px rgba(0, 0, 0, .22),
+        0 14px 20px -12px var(--accent);
+}
+html.clay .header-btn,
+html.clay .btn-secondary {
+    background: linear-gradient(180deg, #fff, var(--panel) 80%);
+}
+
+/* Modals and settings: same slab, same wells. */
+html.clay .modal,
+html.clay .confirm-modal {
+    border-color: rgba(255, 255, 255, .8);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 30%), var(--panel);
+    box-shadow:
+        inset 0 14px 18px -6px rgba(255, 255, 255, .98),
+        inset 0 -20px 28px -10px var(--clay-shade),
+        0 50px 90px -34px rgba(46, 63, 50, .6),
+        0 14px 28px -16px rgba(46, 63, 50, .34);
+}
+html.clay .modal { border-radius: 44px; }
+html.clay .confirm-modal { border-radius: 38px; }
+html.clay .settings-section { border-radius: 32px; box-shadow: var(--clay-well); }
+html.clay .segmented { padding: 4px; box-shadow: var(--clay-well); }
+html.clay .segmented button.is-active,
+html.clay .settings-nav button.is-active { box-shadow: var(--clay-raised); background: linear-gradient(180deg, #fff, var(--accent-soft)); }
+html.clay .swatch,
+html.clay .favicon-option { border-radius: 24px; }
+html.clay .toggle-switch { box-shadow: var(--clay-well); }
+html.clay .toggle-switch::after {
+    background: linear-gradient(180deg, #fff, #dfe6da);
+    box-shadow: inset 0 -2px 3px rgba(62, 80, 66, .15), 0 4px 7px -2px rgba(49, 65, 52, .4);
+}
+html.clay .setting-row input:checked + .toggle-switch::after { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 70%, #fff), var(--accent)); }
+html.clay .toast { border-radius: 999px; padding-inline: 20px; }
+html.clay .to-top { border-radius: 50%; box-shadow: var(--clay-raised); }
+html.clay .site-header.is-scrolled { box-shadow: 0 18px 30px -24px var(--clay-glow); }
+
+@media (max-width: 760px) {
+    html.clay .stats-panel { gap: 12px; }
+    html.clay .featured-card { border-radius: 38px; padding: 22px; }
+    html.clay .client-column,
+    html.clay .control-panel,
+    html.clay .wisp-panel { border-radius: 36px; }
+}
 </style>
 </head>
 <body>
@@ -3163,8 +4695,8 @@ html.reduce-motion .spark { display: none; }
     <section class="hero spotlight" id="hero" aria-labelledby="hero-title">
         <div class="hero-copy">
             <span class="eyebrow" id="hero-eyebrow">[ 01 ] // MINECRAFT CLIENT COLLECTION</span>
-            <h1 id="hero-title">Choose your <span class="hero-em shiny-text">client.</span><br><span class="hero-dim">Jump into the game.</span></h1>
-            <p class="hero-lede">A hand-checked shelf of Eaglercraft builds &mdash; classic vanilla, quality-of-life mods, and the custom clients people actually play. Pin your favorites, then launch in one click.</p>
+            <h1 id="hero-title">Choose your <span class="hero-em shiny-text">client.</span><br> <span class="hero-dim">Jump into the game.</span></h1>
+            <p class="hero-lede">A hand-checked shelf of Eaglercraft builds, from classic vanilla and quality-of-life mods to the custom clients people actually play. Pin your favorites, then launch in one click.</p>
             <div class="hero-tags" aria-label="Collection summary">
                 <span class="tag"><span class="tag-dot"></span><span data-count-static="24">24</span>&nbsp;clients</span>
                 <span class="tag"><span data-count-static="3" data-count-pad="2">03</span>&nbsp;categories</span>
@@ -3184,7 +4716,7 @@ html.reduce-motion .spark { display: none; }
             </div>
             <div class="hero-panel-foot">
                 <span>Wisp servers ready</span>
-                <span class="mono">v3.2.5</span>
+                <span class="mono">v3.3.3</span>
             </div>
             <svg class="hero-cube" viewBox="0 0 220 220" aria-hidden="true">
                 <defs>
@@ -3272,12 +4804,12 @@ html.reduce-motion .spark { display: none; }
         </div>
         <div class="stat-cell stat-wide">
             <span class="stat-label">Most launched</span>
-            <strong class="stat-text" id="stat-most">&mdash;</strong>
+            <strong class="stat-text" id="stat-most">&hellip;</strong>
             <span class="stat-foot" id="stat-most-meta">No launches yet</span>
         </div>
         <div class="stat-cell stat-wide">
             <span class="stat-label">Last played</span>
-            <strong class="stat-text" id="stat-last">&mdash;</strong>
+            <strong class="stat-text" id="stat-last">&hellip;</strong>
             <span class="stat-foot" id="stat-last-meta">Your history is empty</span>
         </div>
     </section>
@@ -3395,7 +4927,7 @@ html.reduce-motion .spark { display: none; }
         <div class="no-results" id="no-results" hidden>
             <span class="no-results-mark">[ 0 ]</span>
             <h3>Nothing matches that combination</h3>
-            <p id="no-results-copy">Try another name, version, or category &mdash; or clear the filters to see the full collection.</p>
+            <p id="no-results-copy">Try another name, version, or category, or clear the filters to see the full collection.</p>
             <button type="button" class="btn-primary" id="no-results-clear">Clear all filters</button>
         </div>
     </section>
@@ -3420,7 +4952,7 @@ html.reduce-motion .spark { display: none; }
             <span><kbd>F</kbd> Favorites</span>
         </div>
         <div class="footer-meta">
-            <span class="mono">BUILD 3.2.5</span>
+            <span class="mono">BUILD 3.3.3</span>
             <span>Not affiliated with Mojang or Microsoft.</span>
         </div>
     </div>
@@ -3460,12 +4992,12 @@ html.reduce-motion .spark { display: none; }
                             <span class="settings-hint">Sets the launcher highlight, focus rings, and card glow.</span>
                         </div>
                         <div class="swatches" id="accent-options" role="group" aria-label="Accent color">
-                            <button type="button" class="swatch is-active" data-accent-option="amber" aria-pressed="true"><span class="swatch-dot" style="--sw:#f0a63c"></span>Amber</button>
-                            <button type="button" class="swatch" data-accent-option="emerald" aria-pressed="false"><span class="swatch-dot" style="--sw:#7fca83"></span>Emerald</button>
-                            <button type="button" class="swatch" data-accent-option="ice" aria-pressed="false"><span class="swatch-dot" style="--sw:#7cc7e8"></span>Ice</button>
-                            <button type="button" class="swatch" data-accent-option="redstone" aria-pressed="false"><span class="swatch-dot" style="--sw:#e06a5b"></span>Redstone</button>
-                            <button type="button" class="swatch" data-accent-option="amethyst" aria-pressed="false"><span class="swatch-dot" style="--sw:#b58ae0"></span>Amethyst</button>
-                            <button type="button" class="swatch" data-accent-option="mono" aria-pressed="false"><span class="swatch-dot" style="--sw:#d8d8d2"></span>Mono</button>
+                            <button type="button" class="swatch is-active" data-accent-option="amber" aria-pressed="true"><span class="swatch-dot" style="--sw:#e7b873"></span>Amber</button>
+                            <button type="button" class="swatch" data-accent-option="emerald" aria-pressed="false"><span class="swatch-dot" style="--sw:#8fcf9f"></span>Emerald</button>
+                            <button type="button" class="swatch" data-accent-option="ice" aria-pressed="false"><span class="swatch-dot" style="--sw:#91cbe4"></span>Ice</button>
+                            <button type="button" class="swatch" data-accent-option="redstone" aria-pressed="false"><span class="swatch-dot" style="--sw:#df9187"></span>Redstone</button>
+                            <button type="button" class="swatch" data-accent-option="amethyst" aria-pressed="false"><span class="swatch-dot" style="--sw:#c0a4df"></span>Amethyst</button>
+                            <button type="button" class="swatch" data-accent-option="mono" aria-pressed="false"><span class="swatch-dot" style="--sw:#d8dad3"></span>Mono</button>
                         </div>
                     </div>
 
@@ -3485,6 +5017,18 @@ html.reduce-motion .spark { display: none; }
                                 <button type="button" data-density-option="compact" aria-pressed="false">Compact</button>
                             </div>
                         </div>
+                    </div>
+
+                    <div class="settings-section clay-setting">
+                        <div class="settings-section-head">
+                            <h3>Surface style</h3>
+                            <span class="settings-hint">Soft clay depth for a brighter, quieter workspace.</span>
+                        </div>
+                        <label class="setting-row" for="clay-toggle">
+                            <span><strong>Claymorphism</strong><small>Raised pastel surfaces, gentle inset depth, and no Dark Veil or click sparks.</small></span>
+                            <input type="checkbox" id="clay-toggle">
+                            <span class="toggle-switch" aria-hidden="true"></span>
+                        </label>
                     </div>
 
                     <div class="settings-section">
@@ -3642,9 +5186,9 @@ html.reduce-motion .spark { display: none; }
         </header>
         <div class="client-info-body">
             <div class="client-info-facts">
-                <div class="client-info-fact"><span>VERSION</span><strong id="client-info-version">&mdash;</strong></div>
-                <div class="client-info-fact"><span>CATEGORY</span><strong id="client-info-category">&mdash;</strong></div>
-                <div class="client-info-fact"><span>COLLECTION</span><strong id="client-info-collection">&mdash;</strong></div>
+                <div class="client-info-fact"><span>VERSION</span><strong id="client-info-version">&hellip;</strong></div>
+                <div class="client-info-fact"><span>CATEGORY</span><strong id="client-info-category">&hellip;</strong></div>
+                <div class="client-info-fact"><span>COLLECTION</span><strong id="client-info-collection">&hellip;</strong></div>
             </div>
             <div class="client-info-description">
                 <span>DESCRIPTION</span>
@@ -3696,7 +5240,7 @@ html.reduce-motion .spark { display: none; }
 
 <script>
 /* ============================================================
-   Client catalogue â€” names and encoded URLs preserved verbatim
+   Client catalogue: names and encoded URLs preserved verbatim
    ============================================================ */
 
 const BASE_URL = atob('aHR0cHM6Ly9yYXcuZ2l0aHVidXNlcmNvbnRlbnQuY29t');
@@ -3966,7 +5510,8 @@ const DEFAULT_SETTINGS = {
     showStats: true,
     showRecent: true,
     showFeatured: true,
-    showWisp: true
+    showWisp: true,
+    clay: false
 };
 
 function readStorage(key, fallback) {
@@ -4031,6 +5576,7 @@ function loadLauncherSettings() {
     settings.animation = oneOf(source.animation, ['calm', 'balanced', 'expressive'], DEFAULT_SETTINGS.animation);
     settings.cardStyle = oneOf(source.cardStyle, ['elevated', 'flat', 'glow'], DEFAULT_SETTINGS.cardStyle);
     settings.density = oneOf(source.density, ['cozy', 'compact'], DEFAULT_SETTINGS.density);
+    settings.clay = source.clay === true;
 
     ['showStats', 'showRecent', 'showFeatured', 'showWisp'].forEach(key => {
         settings[key] = typeof source[key] === 'boolean' ? source[key] : DEFAULT_SETTINGS[key];
@@ -4564,7 +6110,7 @@ function renderStats(options = {}) {
     setStatNumber($('hero-launch-count'), launchStats.total, animate);
 
     const mostName = $('stat-most');
-    if (mostName) mostName.textContent = mostLaunched ? mostLaunched.client.name : '\u2014';
+    if (mostName) mostName.textContent = mostLaunched ? mostLaunched.client.name : 'None yet';
     const mostMeta = $('stat-most-meta');
     if (mostMeta) {
         mostMeta.textContent = mostLaunched
@@ -4573,7 +6119,7 @@ function renderStats(options = {}) {
     }
 
     const lastName = $('stat-last');
-    if (lastName) lastName.textContent = lastPlayed ? lastPlayed.client.name : '\u2014';
+    if (lastName) lastName.textContent = lastPlayed ? lastPlayed.client.name : 'None yet';
     const lastMeta = $('stat-last-meta');
     if (lastMeta) {
         lastMeta.textContent = lastPlayed
@@ -4919,7 +6465,7 @@ function applyFilters(options = {}) {
         if (ui.favoritesOnly) parts.push('favorites only');
         noResultsCopy.textContent = parts.length
             ? `No clients match ${parts.join(' \u00b7 ')}. Try a shorter search or clear a filter.`
-            : 'Try another name, version, or category \u2014 or clear the filters to see the full collection.';
+            : 'Try another name, version, or category, or clear the filters to see the full collection.';
     }
 
     const visibleCount = $('visible-count');
@@ -5155,22 +6701,430 @@ function focusableElements(root) {
     )).filter(element => element.getClientRects().length > 0 && !element.hasAttribute('hidden'));
 }
 
+function panelReducedMotion() {
+    return reduceMotionActive()
+        || typeof Element === 'undefined'
+        || typeof Element.prototype.animate !== 'function';
+}
+
+function panelModalNode(overlay) {
+    return overlay ? overlay.querySelector('.modal, .confirm-modal') : null;
+}
+
+function panelRadiusPixels(value, size) {
+    if (!value) return 0;
+    const text = String(value).trim();
+    if (text.endsWith('%')) {
+        return Math.max(0, (parseFloat(text) / 100) * size);
+    }
+    return Math.max(0, parseFloat(text) || 0);
+}
+
+function panelComputedRadius(element, size) {
+    if (!element) return 0;
+    const style = getComputedStyle(element);
+    return panelRadiusPixels(style.borderTopLeftRadius, size);
+}
+
+function panelOriginSnapshot(origin) {
+    if (!(origin instanceof Element) || !origin.getClientRects().length) return null;
+    const rect = origin.getBoundingClientRect();
+    if (!rect.width || !rect.height) return null;
+    return {
+        element: origin,
+        rect: {
+            left: rect.left,
+            top: rect.top,
+            width: rect.width,
+            height: rect.height
+        },
+        radius: panelComputedRadius(origin, Math.min(rect.width, rect.height))
+    };
+}
+
+function panelResolveOrigin(snapshot) {
+    if (!snapshot) return null;
+    const element = snapshot.element;
+    if (element && element.isConnected && element.getClientRects().length) {
+        const rect = element.getBoundingClientRect();
+        if (rect.width && rect.height) {
+            return {
+                element,
+                rect: {
+                    left: rect.left,
+                    top: rect.top,
+                    width: rect.width,
+                    height: rect.height
+                },
+                radius: panelComputedRadius(element, Math.min(rect.width, rect.height))
+            };
+        }
+    }
+    return snapshot;
+}
+
+function panelToContainer(overlay, rect) {
+    const box = overlay.getBoundingClientRect();
+    return {
+        left: rect.left - box.left - overlay.clientLeft + overlay.scrollLeft,
+        top: rect.top - box.top - overlay.clientTop + overlay.scrollTop,
+        width: rect.width,
+        height: rect.height
+    };
+}
+
+function panelMeasureModal(modal) {
+    modal.classList.add('panel-measure');
+    const style = getComputedStyle(modal);
+    const rect = modal.getBoundingClientRect();
+    const metrics = {
+        rect: {
+            left: rect.left,
+            top: rect.top,
+            width: rect.width,
+            height: rect.height
+        },
+        radius: panelRadiusPixels(style.borderTopLeftRadius, Math.min(rect.width, rect.height)),
+        paddingLeft: parseFloat(style.paddingLeft) || 0,
+        paddingRight: parseFloat(style.paddingRight) || 0,
+        paddingTop: parseFloat(style.paddingTop) || 0,
+        paddingBottom: parseFloat(style.paddingBottom) || 0,
+        clientWidth: modal.clientWidth,
+        clientHeight: modal.clientHeight,
+        display: style.display,
+        flexDirection: style.flexDirection,
+        justifyContent: style.justifyContent,
+        alignItems: style.alignItems,
+        gap: style.gap
+    };
+    modal.classList.remove('panel-measure');
+    return metrics;
+}
+
+function panelCreateStage(overlay, modal, metrics, opacity) {
+    panelUnwrapStage(overlay);
+    const stage = document.createElement('div');
+    stage.className = 'panel-morph-stage';
+    stage.style.left = `${metrics.paddingLeft}px`;
+    stage.style.top = `${metrics.paddingTop}px`;
+    stage.style.width = `${Math.max(0, metrics.clientWidth - metrics.paddingLeft - metrics.paddingRight)}px`;
+    stage.style.height = `${Math.max(0, metrics.clientHeight - metrics.paddingTop - metrics.paddingBottom)}px`;
+    stage.style.display = metrics.display === 'flex' || metrics.display === 'inline-flex' ? 'flex' : 'block';
+    if (stage.style.display === 'flex') {
+        stage.style.flexDirection = metrics.flexDirection;
+        stage.style.justifyContent = metrics.justifyContent;
+        stage.style.alignItems = metrics.alignItems;
+        stage.style.gap = metrics.gap;
+    }
+    stage.style.opacity = String(opacity);
+    while (modal.firstChild) stage.appendChild(modal.firstChild);
+    modal.appendChild(stage);
+    overlay._panelStage = stage;
+    return stage;
+}
+
+function panelUnwrapStage(overlay) {
+    const stage = overlay ? overlay._panelStage : null;
+    if (!stage) return;
+    const modal = panelModalNode(overlay);
+    if (modal && stage.parentNode === modal) {
+        while (stage.firstChild) modal.insertBefore(stage.firstChild, stage);
+        modal.removeChild(stage);
+    }
+    overlay._panelStage = null;
+    overlay._panelStageAnimation = null;
+}
+
+function panelCancelAnimation(overlay, key) {
+    const animation = overlay ? overlay[key] : null;
+    if (!animation) return;
+    try { animation.cancel(); } catch (error) { /* already finished */ }
+    overlay[key] = null;
+}
+
+function panelClearGeometry(modal) {
+    if (!modal) return;
+    modal.style.removeProperty('left');
+    modal.style.removeProperty('top');
+    modal.style.removeProperty('width');
+    modal.style.removeProperty('height');
+    modal.style.removeProperty('border-radius');
+}
+
+function panelSetGeometry(modal, rect, radius) {
+    modal.style.left = `${rect.left}px`;
+    modal.style.top = `${rect.top}px`;
+    modal.style.width = `${rect.width}px`;
+    modal.style.height = `${rect.height}px`;
+    modal.style.borderRadius = `${radius}px`;
+}
+
+function panelFinishOpen(overlay) {
+    if (!overlay) return;
+    const modal = panelModalNode(overlay);
+    panelCancelAnimation(overlay, '_panelStageAnimation');
+    panelCancelAnimation(overlay, '_panelOpenAnimation');
+    panelUnwrapStage(overlay);
+    if (modal) {
+        modal.classList.remove('panel-morphing', 'panel-measure');
+        panelClearGeometry(modal);
+    }
+    overlay._panelOpening = false;
+}
+
+function panelCompleteClose(overlay, options, morphed) {
+    if (!overlay) return;
+    const modal = panelModalNode(overlay);
+    panelCancelAnimation(overlay, '_panelCloseAnimation');
+    panelCancelAnimation(overlay, '_panelBackdropAnimation');
+    panelCancelAnimation(overlay, '_panelStageAnimation');
+    panelCancelAnimation(overlay, '_panelOpenAnimation');
+    panelUnwrapStage(overlay);
+    if (modal) {
+        modal.classList.remove('panel-morphing', 'panel-measure');
+        panelClearGeometry(modal);
+    }
+    overlay._panelOpening = false;
+    overlay.classList.remove('panel-morph-closing');
+    overlay.classList.remove('active');
+    overlay.setAttribute('aria-hidden', 'true');
+    overlay._panelClosing = false;
+    overlay._panelCloseOptions = null;
+
+    const isOverlay = overlay.classList.contains('overlay');
+    if (!morphed && isOverlay) {
+        overlay.classList.add('is-closing');
+        const timer = setTimeout(() => {
+            overlay.classList.remove('is-closing');
+            overlayCloseTimers.delete(overlay);
+        }, 280);
+        overlayCloseTimers.set(overlay, timer);
+    } else {
+        overlay.classList.remove('is-closing');
+    }
+
+    if (isOverlay && modalStack.length === 0 && !resetConfirmOverlay.classList.contains('active')) {
+        document.body.classList.remove('modal-open');
+    }
+
+    const restore = !options || options.restoreFocus === false ? null : overlay._lastFocus;
+    if (restore && document.contains(restore)) {
+        try { restore.focus({ preventScroll: true }); } catch (error) { /* focus is optional */ }
+        requestAnimationFrame(() => {
+            if (document.contains(restore)) restore.focus({ preventScroll: true });
+        });
+    }
+}
+
+function animatePanelOpen(overlay, origin) {
+    if (!overlay || panelReducedMotion()) return false;
+    const modal = panelModalNode(overlay);
+    if (!modal) return false;
+    const snapshot = panelOriginSnapshot(origin);
+    if (!snapshot) return false;
+
+    panelCancelAnimation(overlay, '_panelCloseAnimation');
+    panelCancelAnimation(overlay, '_panelBackdropAnimation');
+    panelFinishOpen(overlay);
+    overlay._panelOrigin = snapshot;
+
+    const metrics = panelMeasureModal(modal);
+    if (!metrics.rect.width || !metrics.rect.height) return false;
+    overlay._panelMetrics = metrics;
+
+    const start = panelToContainer(overlay, snapshot.rect);
+    const end = panelToContainer(overlay, metrics.rect);
+    const startRadius = Math.min(snapshot.radius, start.width / 2, start.height / 2);
+    const endRadius = Math.min(metrics.radius, end.width / 2, end.height / 2);
+
+    const stage = panelCreateStage(overlay, modal, metrics, 0);
+    modal.classList.add('panel-morphing');
+    panelSetGeometry(modal, start, startRadius);
+    overlay._panelOpening = true;
+
+    try {
+        const animation = modal.animate([
+            {
+                left: `${start.left}px`,
+                top: `${start.top}px`,
+                width: `${start.width}px`,
+                height: `${start.height}px`,
+                borderRadius: `${startRadius}px`
+            },
+            {
+                left: `${end.left}px`,
+                top: `${end.top}px`,
+                width: `${end.width}px`,
+                height: `${end.height}px`,
+                borderRadius: `${endRadius}px`
+            }
+        ], {
+            duration: 480,
+            easing: 'cubic-bezier(.2, .82, .24, 1)',
+            fill: 'both'
+        });
+        overlay._panelOpenAnimation = animation;
+        animation.finished.then(() => {
+            if (overlay._panelOpenAnimation !== animation) return;
+            panelFinishOpen(overlay);
+        }).catch(() => { /* interrupted by a close */ });
+    } catch (error) {
+        panelFinishOpen(overlay);
+        return false;
+    }
+
+    try {
+        overlay._panelStageAnimation = stage.animate([
+            { opacity: 0 },
+            { opacity: .45, offset: .55 },
+            { opacity: 1 }
+        ], {
+            duration: 300,
+            delay: 100,
+            easing: 'cubic-bezier(.25, .7, .2, 1)',
+            fill: 'both'
+        });
+    } catch (error) {
+        stage.style.opacity = '1';
+    }
+    return true;
+}
+
+function animatePanelClose(overlay) {
+    if (!overlay || panelReducedMotion()) return false;
+    const modal = panelModalNode(overlay);
+    if (!modal) return false;
+    const snapshot = panelResolveOrigin(overlay._panelOrigin);
+    if (!snapshot) return false;
+
+    const opening = Boolean(overlay._panelOpenAnimation);
+    const previousStage = overlay._panelStage;
+    let stageOpacity = 1;
+    if (previousStage) {
+        stageOpacity = parseFloat(getComputedStyle(previousStage).opacity);
+        if (!Number.isFinite(stageOpacity)) stageOpacity = 1;
+    }
+
+    const currentRect = modal.getBoundingClientRect();
+    if (!currentRect.width || !currentRect.height) return false;
+    const currentRadius = panelComputedRadius(modal, Math.min(currentRect.width, currentRect.height));
+    const metrics = opening && overlay._panelMetrics ? overlay._panelMetrics : panelMeasureModal(modal);
+
+    panelCancelAnimation(overlay, '_panelOpenAnimation');
+    panelCancelAnimation(overlay, '_panelStageAnimation');
+
+    let stage = previousStage;
+    if (stage && stage.isConnected) {
+        stage.style.opacity = String(stageOpacity);
+    } else {
+        stage = panelCreateStage(overlay, modal, metrics, 1);
+        stageOpacity = 1;
+    }
+
+    const start = panelToContainer(overlay, currentRect);
+    const end = panelToContainer(overlay, snapshot.rect);
+    const endRadius = Math.min(snapshot.radius, end.width / 2, end.height / 2);
+
+    modal.classList.add('panel-morphing');
+    panelSetGeometry(modal, start, currentRadius);
+
+    try {
+        const animation = modal.animate([
+            {
+                left: `${start.left}px`,
+                top: `${start.top}px`,
+                width: `${start.width}px`,
+                height: `${start.height}px`,
+                borderRadius: `${currentRadius}px`
+            },
+            {
+                left: `${end.left}px`,
+                top: `${end.top}px`,
+                width: `${end.width}px`,
+                height: `${end.height}px`,
+                borderRadius: `${endRadius}px`
+            }
+        ], {
+            duration: 400,
+            easing: 'cubic-bezier(.36, .06, .18, 1)',
+            fill: 'both'
+        });
+        overlay._panelCloseAnimation = animation;
+        animation.finished.then(() => {
+            if (overlay._panelCloseAnimation !== animation) return;
+            panelCompleteClose(overlay, overlay._panelCloseOptions || {}, true);
+        }).catch(() => { /* reopened while closing */ });
+    } catch (error) {
+        return false;
+    }
+
+    try {
+        overlay._panelStageAnimation = stage.animate([
+            { opacity: stageOpacity },
+            { opacity: 0 }
+        ], {
+            duration: 220,
+            delay: 50,
+            easing: 'cubic-bezier(.4, 0, .7, .2)',
+            fill: 'forwards'
+        });
+    } catch (error) {
+        stage.style.opacity = '0';
+    }
+
+    const overlayStyle = getComputedStyle(overlay);
+    const startOpacity = parseFloat(overlayStyle.opacity);
+    const startFilter = overlayStyle.backdropFilter && overlayStyle.backdropFilter !== 'none'
+        ? overlayStyle.backdropFilter
+        : 'blur(0px)';
+    overlay.classList.add('panel-morph-closing');
+    try {
+        overlay._panelBackdropAnimation = overlay.animate([
+            { opacity: Number.isFinite(startOpacity) ? startOpacity : 1, backdropFilter: startFilter },
+            { opacity: 0, backdropFilter: 'blur(0px)' }
+        ], {
+            duration: 360,
+            easing: 'cubic-bezier(.4, 0, .2, 1)',
+            fill: 'both'
+        });
+    } catch (error) {
+        /* The geometry close is still valid without the backdrop fade. */
+    }
+    return true;
+}
+
 function openOverlay(overlay, options = {}) {
     if (!overlay) return;
+    if (overlay._panelClosing) {
+        panelCompleteClose(overlay, { restoreFocus: false }, true);
+    }
+
     const alreadyOpen = overlay.classList.contains('active');
     if (!alreadyOpen) {
-        overlay._lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+        const active = document.activeElement;
+        overlay._lastFocus = active instanceof HTMLElement && active !== document.body
+            ? active
+            : (options.origin instanceof HTMLElement ? options.origin : null);
         modalStack.push(overlay);
     }
 
     const pending = overlayCloseTimers.get(overlay);
-    if (pending) clearTimeout(pending);
+    if (pending) {
+        clearTimeout(pending);
+        overlayCloseTimers.delete(overlay);
+    }
 
-    overlay.classList.remove('is-closing');
+    overlay.classList.remove('is-closing', 'panel-morph-closing');
     overlay.classList.add('active');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');
-    fadeInOverlayContent(overlay);
+
+    if (!alreadyOpen) {
+        const morphed = animatePanelOpen(overlay, options.origin || overlay._lastFocus);
+        if (!morphed) fadeInOverlayContent(overlay);
+    } else if (!overlay._panelStage) {
+        fadeInOverlayContent(overlay);
+    }
 
     const focusTarget = () => {
         if (!overlay.classList.contains('active')) return;
@@ -5187,36 +7141,34 @@ function openOverlay(overlay, options = {}) {
 }
 
 function closeOverlay(overlay, options = {}) {
-    if (!overlay || !overlay.classList.contains('active')) return;
-
-    overlay.classList.remove('active');
-    overlay.classList.add('is-closing');
-    overlay.setAttribute('aria-hidden', 'true');
+    if (!overlay || !overlay.classList.contains('active') || overlay._panelClosing) return;
 
     const index = modalStack.indexOf(overlay);
     if (index >= 0) modalStack.splice(index, 1);
 
-    if (modalStack.length === 0 && !resetConfirmOverlay.classList.contains('active')) {
-        document.body.classList.remove('modal-open');
-    }
-
-    const timer = setTimeout(() => {
-        overlay.classList.remove('is-closing');
-        overlayCloseTimers.delete(overlay);
-    }, 280);
-    overlayCloseTimers.set(overlay, timer);
-
-    const restore = options.restoreFocus === false ? null : overlay._lastFocus;
-    if (restore && document.contains(restore)) {
-        requestAnimationFrame(() => restore.focus({ preventScroll: true }));
+    overlay._panelCloseOptions = options;
+    overlay._panelClosing = true;
+    if (!animatePanelClose(overlay)) {
+        panelCompleteClose(overlay, options, false);
     }
 }
 
 function openResetConfirm() {
+    if (resetConfirmOverlay._panelClosing) {
+        panelCompleteClose(resetConfirmOverlay, { restoreFocus: false }, true);
+    }
+    if (resetConfirmOverlay.classList.contains('active')) {
+        const cancel = $('reset-cancel');
+        if (cancel) cancel.focus({ preventScroll: true });
+        return;
+    }
+
     resetConfirmOverlay._lastFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    resetConfirmOverlay.classList.remove('is-closing', 'panel-morph-closing');
     resetConfirmOverlay.classList.add('active');
     resetConfirmOverlay.setAttribute('aria-hidden', 'false');
-    fadeInOverlayContent(resetConfirmOverlay);
+    const morphed = animatePanelOpen(resetConfirmOverlay, resetConfirmOverlay._lastFocus);
+    if (!morphed) fadeInOverlayContent(resetConfirmOverlay);
 
     const focusCancel = () => {
         if (!resetConfirmOverlay.classList.contains('active')) return;
@@ -5229,14 +7181,11 @@ function openResetConfirm() {
 }
 
 function closeResetConfirm(restoreFocus = true) {
-    if (!resetConfirmOverlay.classList.contains('active')) return;
-    resetConfirmOverlay.classList.remove('active');
-    resetConfirmOverlay.setAttribute('aria-hidden', 'true');
-    if (restoreFocus) {
-        const target = resetConfirmOverlay._lastFocus;
-        if (target && document.contains(target)) {
-            requestAnimationFrame(() => target.focus({ preventScroll: true }));
-        }
+    if (!resetConfirmOverlay.classList.contains('active') || resetConfirmOverlay._panelClosing) return;
+    resetConfirmOverlay._panelCloseOptions = { restoreFocus };
+    resetConfirmOverlay._panelClosing = true;
+    if (!animatePanelClose(resetConfirmOverlay)) {
+        panelCompleteClose(resetConfirmOverlay, { restoreFocus }, false);
     }
 }
 
@@ -5322,7 +7271,8 @@ function syncSettingsControls() {
         'show-recent-toggle': launcherSettings.showRecent,
         'show-featured-toggle': launcherSettings.showFeatured,
         'show-wisp-toggle': launcherSettings.showWisp,
-        'reduce-motion-toggle': launcherSettings.reduceMotion
+        'reduce-motion-toggle': launcherSettings.reduceMotion,
+        'clay-toggle': launcherSettings.clay
     };
     Object.keys(toggles).forEach(id => {
         const input = $(id);
@@ -5353,7 +7303,11 @@ function applyAppearance() {
     root.dataset.density = launcherSettings.density;
     root.dataset.animation = launcherSettings.animation;
     root.dataset.bg = launcherSettings.background;
+    root.classList.toggle('clay', launcherSettings.clay === true);
     root.classList.toggle('reduce-motion', launcherSettings.reduceMotion === true);
+
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) themeMeta.setAttribute('content', launcherSettings.clay ? '#eef2e9' : '#090b0a');
 
     if (launcherSettings.reduceMotion) resetCardTilts();
 
@@ -5363,6 +7317,57 @@ function applyAppearance() {
     startDarkVeil();
     syncMotionPreference();
 }
+
+function animateClaySwitch(enabled) {
+    const root = document.documentElement;
+    const canAnimate = !reduceMotionActive()
+        && typeof Element !== 'undefined'
+        && typeof Element.prototype.animate === 'function';
+    if (!canAnimate) {
+        setSetting('clay', enabled);
+        return;
+    }
+
+    const cards = Array.from(document.querySelectorAll('.client-card, .featured-card'));
+    const before = cards.map(card => card.getBoundingClientRect());
+
+    root.classList.add('theme-switching');
+    setSetting('clay', enabled);
+
+    cards.forEach((card, index) => {
+        if (!card.isConnected) return;
+        const from = before[index];
+        const to = card.getBoundingClientRect();
+        if (!from.width || !to.width) return;
+        const dx = from.left - to.left;
+        const dy = from.top - to.top;
+        const scaleX = from.width / to.width;
+        const scaleY = from.height / to.height;
+        if (Math.abs(dx) < .5 && Math.abs(dy) < .5
+            && Math.abs(scaleX - 1) < .003 && Math.abs(scaleY - 1) < .003) return;
+
+        try {
+            card.animate([
+                {
+                    transform: `translate(${dx}px, ${dy}px) scale(${scaleX}, ${scaleY})`,
+                    transformOrigin: 'top left'
+                },
+                {
+                    transform: 'translate(0, 0) scale(1, 1)',
+                    transformOrigin: 'top left'
+                }
+            ], {
+                duration: 500,
+                easing: 'cubic-bezier(.2, .8, .2, 1)'
+            });
+        } catch (error) {
+            /* Cards still land in the new layout without motion. */
+        }
+    });
+
+    setTimeout(() => root.classList.remove('theme-switching'), 540);
+}
+
 
 function setSetting(key, value, options = {}) {
     launcherSettings[key] = value;
@@ -5374,7 +7379,7 @@ function setSetting(key, value, options = {}) {
     }
 }
 
-function openSettings() {
+function openSettings(origin) {
     document.querySelectorAll('input[name="favicon"]').forEach(input => {
         input.checked = input.value === launcherSettings.favicon;
     });
@@ -5383,7 +7388,7 @@ function openSettings() {
     updateCustomPreview();
     syncSettingsControls();
     setSettingsTab(activeSettingsTab);
-    openOverlay(settingsOverlay, { focus: '#settings-close' });
+    openOverlay(settingsOverlay, { focus: '#settings-close', origin });
 }
 
 function closeSettings() {
@@ -5395,9 +7400,9 @@ function closeSettings() {
     applyLauncherSettings();
 }
 
-function openStats() {
+function openStats(origin) {
     renderStatsModal();
-    openOverlay(statsOverlay, { focus: '#stats-close' });
+    openOverlay(statsOverlay, { focus: '#stats-close', origin });
     animateStatsRows();
 }
 
@@ -5417,7 +7422,7 @@ function animateStatsRows() {
     });
 }
 
-function openClientInfo(client) {
+function openClientInfo(client, origin) {
     if (!client) return;
     ui.activeClientId = client.id;
 
@@ -5437,7 +7442,7 @@ function openClientInfo(client) {
     if (sourceNode) sourceNode.textContent = 'GitHub-hosted HTML';
 
     syncInfoFavoriteButton();
-    openOverlay(clientInfoOverlay, { focus: '#client-info-close' });
+    openOverlay(clientInfoOverlay, { focus: '#client-info-close', origin });
 }
 
 function closeClientInfo() {
@@ -5607,7 +7612,7 @@ function bindEvents() {
     if (clearRecent) clearRecent.addEventListener('click', () => clearRecentClients());
 
     const statsButton = $('stats-button');
-    if (statsButton) statsButton.addEventListener('click', openStats);
+    if (statsButton) statsButton.addEventListener('click', event => openStats(event.currentTarget));
 
     const statsClose = $('stats-close');
     if (statsClose) statsClose.addEventListener('click', () => closeOverlay(statsOverlay));
@@ -5620,7 +7625,7 @@ function bindEvents() {
     }
 
     const settingsButton = $('settings-button');
-    if (settingsButton) settingsButton.addEventListener('click', openSettings);
+    if (settingsButton) settingsButton.addEventListener('click', event => openSettings(event.currentTarget));
 
     const settingsClose = $('settings-close');
     if (settingsClose) settingsClose.addEventListener('click', closeSettings);
@@ -5743,6 +7748,17 @@ function bindEvents() {
         });
     }
 
+    const clayToggle = $('clay-toggle');
+    if (clayToggle) {
+        clayToggle.addEventListener('change', () => {
+            animateClaySwitch(clayToggle.checked);
+            showToast(
+                clayToggle.checked ? 'Claymorphism enabled' : 'Claymorphism disabled',
+                { tone: 'success', mark: '\u2726' }
+            );
+        });
+    }
+
     const clearFavoritesButton = $('clear-favorites');
     if (clearFavoritesButton) clearFavoritesButton.addEventListener('click', () => clearFavorites());
 
@@ -5767,7 +7783,7 @@ function bindEvents() {
             event.preventDefault();
             event.stopPropagation();
             const client = CLIENTS_BY_ID.get(infoButton.dataset.infoId);
-            if (client) openClientInfo(client);
+            if (client) openClientInfo(client, infoButton);
             return;
         }
 
@@ -6479,7 +8495,7 @@ function startAmbient() {
     ambient.canvas = canvas;
     if (!ambient.context) ambient.context = canvas.getContext('2d');
 
-    const active = launcherSettings.background !== 'off' && !reduceMotionActive() && !document.hidden;
+    const active = !launcherSettings.clay && launcherSettings.background !== 'off' && !reduceMotionActive() && !document.hidden;
     if (!active) {
         stopAmbient(true);
         return;
@@ -6561,7 +8577,7 @@ function setupPointerEffects() {
 }
 
 function spawnClickSparks(event) {
-    if (reduceMotionActive()) return;
+    if (reduceMotionActive() || launcherSettings.clay) return;
     if (event.button !== 0) return;
 
     const base = launcherSettings.animation === 'calm'
@@ -6735,7 +8751,7 @@ if (document.readyState === 'loading') {
 }
 
 /* ============================================================
-   Motion accents â€” Count Up, Fade Content (mist), launch feedback
+   Motion accents: Count Up, Fade Content (mist), launch feedback
    Plain-JS adaptations of the React Bits components.
    ============================================================ */
 
@@ -6779,7 +8795,7 @@ function animateStaticCounter(element) {
             return;
         }
         tickFrom(performance.now());
-    }, 300);
+    }, 500);
 }
 
 function initStaticCountUps() {
@@ -7332,7 +9348,7 @@ if (document.readyState === 'loading') {
 }
 
 /* ============================================================
-   Dark Veil Ã¢â‚¬â€  vanilla WebGL2 adaptation of the React Bits shader.
+   Dark Veil: vanilla WebGL2 adaptation of the React Bits shader.
    Slots behind the launcher and tints itself from the accent color.
    ============================================================ */
 
@@ -7882,7 +9898,7 @@ function startDarkVeil() {
     const canvas = document.getElementById('dark-veil-canvas');
     if (!canvas) return;
 
-    const enabled = !reduceMotionActive() && launcherSettings.background !== 'off';
+    const enabled = !launcherSettings.clay && !reduceMotionActive() && launcherSettings.background !== 'off';
     if (!enabled) {
         if (darkVeilInstance) darkVeilInstance.stop();
         canvas.style.opacity = '0';
@@ -7905,7 +9921,7 @@ function startDarkVeil() {
 }
 
 /* ============================================================
-   Elastic (rubber-band) scrolling — mouse, trackpad, touch
+   Elastic (rubber-band) scrolling: mouse, trackpad, touch
    ============================================================ */
 
 const RUBBER_MAX = 28;
