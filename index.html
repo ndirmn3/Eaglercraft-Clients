@@ -8,6 +8,18 @@
     <meta name="description" content="A curated, single-page launcher for Eaglercraft clients. Browse vanilla, modded and hacked builds, pin favorites, and jump straight into the game.">
     <link rel="canonical" href="https://eaglercraftclients.pages.dev/">
     <title>Eaglercraft Client Launcher –Play Vanilla, Modded &amp; Hacked Clients</title>
+    <script type="application/ld+json">
+    {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+    {"@type":"Question","name":"What is the Eaglercraft Client Launcher?","acceptedAnswer":{"@type":"Answer","text":"It is a free, single-page launcher that collects Eaglercraft clients in one place. You can browse vanilla, modded and hacked builds, pin favorites and open any client in one click."}},
+    {"@type":"Question","name":"What is Eaglercraft?","acceptedAnswer":{"@type":"Answer","text":"Eaglercraft is a browser-based port of Minecraft that runs on JavaScript and WebAssembly, so there is nothing to install. Any modern desktop browser can run it."}},
+    {"@type":"Question","name":"Do I need to download or install anything?","acceptedAnswer":{"@type":"Answer","text":"No. Clients open in a new browser tab and run directly from the page. This launcher itself is also just a web page."}},
+    {"@type":"Question","name":"What is the difference between vanilla, modded and hacked clients?","acceptedAnswer":{"@type":"Answer","text":"Vanilla clients stay close to the standard game. Modded clients add features, performance tweaks or visual changes. Hacked clients include cheat-style modules and are meant for use where they are allowed."}},
+    {"@type":"Question","name":"How do I save my favorite clients?","acceptedAnswer":{"@type":"Answer","text":"Use the star on any client card to add it to your favorites, then press the Favorites button in the header to show only those clients."}},
+    {"@type":"Question","name":"Is my data collected or uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Favorites, settings and launch statistics are stored only in your browser on this device. You can clear them at any time from Settings."}},
+    {"@type":"Question","name":"Can I change how the launcher looks?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open Settings to change the accent color, card style, density, animations and background, or switch on the Claymorphism theme."}},
+    {"@type":"Question","name":"A client will not load. What can I try?","acceptedAnswer":{"@type":"Answer","text":"Reload the page, allow pop-ups for this site, and try a different browser or another client. Some networks and school or work filters block game hosts."}}
+    ]}
+    </script>
     <link id="main-favicon" rel="icon" type="image/x-icon"
           href="https://raw.githubusercontent.com/ndirmn3/Standalone-Eaglercraft-Files/refs/heads/main/favicons/main.png">
     <script>
@@ -3198,6 +3210,7 @@ html { overscroll-behavior-y: none; }
 
 .settings-content,
 .client-info-body,
+.faq-body,
 .ranking {
     overscroll-behavior: contain;
 }
@@ -4630,6 +4643,88 @@ html.clay .toast { border-radius: 999px; padding-inline: 20px; }
 html.clay .to-top { border-radius: 50%; box-shadow: var(--clay-raised); }
 html.clay .site-header.is-scrolled { box-shadow: 0 18px 30px -24px var(--clay-glow); }
 
+/* ---------- FAQ ---------- */
+
+.faq-modal { width: min(640px, 100%); }
+.faq-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+    padding: 4px 20px 18px;
+}
+.faq-item {
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    background: var(--panel-2);
+    transition: border-color var(--dur), background var(--dur);
+}
+.faq-item[open] { border-color: var(--accent-line); }
+.faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 13px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: -.015em;
+    line-height: 1.35;
+    cursor: pointer;
+    list-style: none;
+    border-radius: inherit;
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+    content: "";
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+    transform: translateY(-2px) rotate(45deg);
+    transition: transform var(--dur) var(--ease);
+}
+.faq-item[open] summary::after { transform: translateY(2px) rotate(225deg); }
+.faq-item p {
+    padding: 0 16px 15px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--text-2);
+    animation: faq-reveal .26s var(--ease);
+}
+@keyframes faq-reveal {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+}
+html.reduce-motion .faq-item p { animation: none; }
+
+html.clay .faq-body { gap: 12px; padding: 6px 24px 22px; }
+html.clay .faq-item {
+    border-radius: 28px;
+    border-color: rgba(255, 255, 255, .75);
+    background: linear-gradient(180deg, #fff, var(--panel) 85%);
+    box-shadow: var(--clay-raised);
+}
+html.clay .faq-item[open] {
+    background: var(--panel-2);
+    box-shadow: var(--clay-well);
+}
+html.clay .faq-item summary { padding: 15px 22px; }
+html.clay .faq-item p { padding: 0 22px 18px; }
+
+@media (max-width: 760px) {
+    .faq-item summary { padding: 12px 14px; font-size: 13.5px; }
+    .faq-item p { padding: 0 14px 14px; }
+    .faq-body { padding-inline: 14px; }
+    html.clay .faq-body { padding-inline: 16px; gap: 10px; }
+    html.clay .faq-item { border-radius: 24px; }
+    html.clay .faq-item summary { padding: 13px 18px; }
+    html.clay .faq-item p { padding: 0 18px 15px; }
+}
+
 @media (max-width: 760px) {
     html.clay .stats-panel { gap: 12px; }
     html.clay .featured-card { border-radius: 38px; padding: 22px; }
@@ -4679,6 +4774,10 @@ html.clay .site-header.is-scrolled { box-shadow: 0 18px 30px -24px var(--clay-gl
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9L12 3Z"></path></svg>
                 <span>Favorites</span>
                 <span class="count-pill" id="favorites-count">0</span>
+            </button>
+            <button class="header-btn" type="button" id="faq-button" title="Frequently asked questions" aria-haspopup="dialog">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.250c-.7.4-1.100 1-1.100 1.750M12 17h.01"></path></svg>
+                <span>FAQ</span>
             </button>
             <button class="header-btn" type="button" id="stats-button" title="Launch statistics">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"></path></svg>
@@ -5231,6 +5330,57 @@ html.clay .site-header.is-scrolled { box-shadow: 0 18px 30px -24px var(--clay-gl
         <footer class="modal-foot">
             <span class="settings-save-note">Stored only on this device</span>
             <button type="button" class="btn-secondary" id="stats-done">Close</button>
+        </footer>
+    </section>
+</div>
+
+<!-- ============================ FAQ ============================ -->
+<div id="faq-overlay" class="overlay" aria-hidden="true">
+    <section id="faq-popup" class="modal faq-modal" role="dialog" aria-modal="true" aria-labelledby="faq-title">
+        <header class="modal-head">
+            <div>
+                <span class="eyebrow">Help &amp; answers</span>
+                <h2 id="faq-title">Frequently asked questions</h2>
+            </div>
+            <button type="button" class="modal-close" id="faq-close" aria-label="Close FAQ">&times;</button>
+        </header>
+        <div class="faq-body" id="faq-body">
+            <details class="faq-item">
+                <summary><span>What is the Eaglercraft Client Launcher?</span></summary>
+                <p>It is a free, single-page launcher that collects Eaglercraft clients in one place. You can browse vanilla, modded and hacked builds, pin favorites and open any client in one click.</p>
+            </details>
+            <details class="faq-item">
+                <summary><span>What is Eaglercraft?</span></summary>
+                <p>Eaglercraft is a browser-based port of Minecraft that runs on JavaScript and WebAssembly, so there is nothing to install. Any modern desktop browser can run it.</p>
+            </details>
+            <details class="faq-item">
+                <summary><span>Do I need to download or install anything?</span></summary>
+                <p>No. Clients open in a new browser tab and run directly from the page. This launcher itself is also just a web page.</p>
+            </details>
+            <details class="faq-item">
+                <summary><span>What is the difference between vanilla, modded and hacked clients?</span></summary>
+                <p>Vanilla clients stay close to the standard game. Modded clients add features, performance tweaks or visual changes. Hacked clients include cheat-style modules and are meant for use where they are allowed.</p>
+            </details>
+            <details class="faq-item">
+                <summary><span>How do I save my favorite clients?</span></summary>
+                <p>Use the star on any client card to add it to your favorites, then press the Favorites button in the header to show only those clients.</p>
+            </details>
+            <details class="faq-item">
+                <summary><span>Is my data collected or uploaded?</span></summary>
+                <p>No. Favorites, settings and launch statistics are stored only in your browser on this device. You can clear them at any time from Settings.</p>
+            </details>
+            <details class="faq-item">
+                <summary><span>Can I change how the launcher looks?</span></summary>
+                <p>Yes. Open Settings to change the accent color, card style, density, animations and background, or switch on the Claymorphism theme.</p>
+            </details>
+            <details class="faq-item">
+                <summary><span>A client will not load. What can I try?</span></summary>
+                <p>Reload the page, allow pop-ups for this site, and try a different browser or another client. Some networks and school or work filters block game hosts.</p>
+            </details>
+        </div>
+        <footer class="modal-foot">
+            <span class="settings-save-note">Tap a question to expand it</span>
+            <button type="button" class="btn-secondary" id="faq-done">Close</button>
         </footer>
     </section>
 </div>
@@ -7614,6 +7764,16 @@ function bindEvents() {
 
     const statsButton = $('stats-button');
     if (statsButton) statsButton.addEventListener('click', event => openStats(event.currentTarget));
+
+    const faqOverlay = $('faq-overlay');
+    const faqButton = $('faq-button');
+    if (faqButton && faqOverlay) {
+        faqButton.addEventListener('click', event => openOverlay(faqOverlay, { focus: '#faq-close', origin: event.currentTarget }));
+        [$('faq-close'), $('faq-done')].forEach(btn => btn && btn.addEventListener('click', () => closeOverlay(faqOverlay)));
+        faqOverlay.addEventListener('click', event => {
+            if (event.target === faqOverlay) closeOverlay(faqOverlay);
+        });
+    }
 
     const statsClose = $('stats-close');
     if (statsClose) statsClose.addEventListener('click', () => closeOverlay(statsOverlay));
@@ -10050,7 +10210,7 @@ function rubberWheel(event) {
     if (document.body.classList.contains('modal-open')) return;
     const source = event.target instanceof Element ? event.target : null;
     if (source && source.closest('.overlay, .modal, .confirm-layer')) return;
-    const container = source ? source.closest('.client-column-content, .settings-content, .client-info-body, .ranking') : null;
+    const container = source ? source.closest('.client-column-content, .settings-content, .client-info-body, .ranking, .faq-body') : null;
     if (container && container.scrollHeight - container.clientHeight > 1) return;
 
     const delta = rubberDelta(event);
@@ -10182,7 +10342,7 @@ function rubberTouchStart(event) {
         return;
     }
     const source = event.target instanceof Element ? event.target : null;
-    const container = source ? source.closest('.client-column-content, .settings-content, .client-info-body, .ranking') : null;
+    const container = source ? source.closest('.client-column-content, .settings-content, .client-info-body, .ranking, .faq-body') : null;
     rubberTouch = {
         container: container && container.scrollHeight - container.clientHeight > 1 ? container : null,
         lastY: event.touches[0].clientY,
@@ -10273,7 +10433,7 @@ function rubberRegisterContainer(container) {
 }
 
 function rubberRefreshContainers() {
-    document.querySelectorAll('.client-column-content, .settings-content, .client-info-body, .ranking')
+    document.querySelectorAll('.client-column-content, .settings-content, .client-info-body, .ranking, .faq-body')
         .forEach(rubberRegisterContainer);
 }
 
