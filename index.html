@@ -4800,7 +4800,7 @@ html.clay .faq-item p { padding: 0 22px 18px; }
             <h1 id="hero-title">Choose your <span class="hero-em shiny-text">client.</span><br> <span class="hero-dim">Jump into the game.</span></h1>
             <p class="hero-lede">A hand-checked shelf of Eaglercraft builds, from classic vanilla and quality-of-life mods to the custom clients people actually play. Pin your favorites, then launch in one click.</p>
             <div class="hero-tags" aria-label="Collection summary">
-                <span class="tag"><span class="tag-dot"></span><span data-count-static="24">24</span>&nbsp;clients</span>
+                <span class="tag"><span class="tag-dot"></span><span data-count-static="28">28</span>&nbsp;clients</span>
                 <span class="tag"><span data-count-static="3" data-count-pad="2">03</span>&nbsp;categories</span>
   
             </div>
@@ -4812,7 +4812,7 @@ html.clay .faq-item p { padding: 0 22px 18px; }
                 <span class="live-tag"><span class="status-dot"></span>Live</span>
             </div>
             <div class="hero-panel-rows">
-                <div><span>Clients indexed</span><strong data-count-static="24">24</strong></div>
+                <div><span>Clients indexed</span><strong data-count-static="28">28</strong></div>
                 <div><span>Categories</span><strong data-count-static="3" data-count-pad="2">03</strong></div>
                 <div><span>Your launches</span><strong id="hero-launch-count">0</strong></div>
             </div>
@@ -4862,9 +4862,9 @@ html.clay .faq-item p { padding: 0 22px 18px; }
 
         <div class="control-row">
             <div class="control-group" role="group" aria-label="Filter by category">
-                <button type="button" class="chip is-active" data-category-filter="all" aria-pressed="true">All <span class="chip-count" data-category-count="all">24</span></button>
-                <button type="button" class="chip" data-category-filter="vanilla" aria-pressed="false"><span class="chip-cube chip-cube-vanilla" aria-hidden="true"></span>Vanilla <span class="chip-count" data-category-count="vanilla">2</span></button>
-                <button type="button" class="chip" data-category-filter="modded" aria-pressed="false"><span class="chip-cube chip-cube-modded" aria-hidden="true"></span>Modded <span class="chip-count" data-category-count="modded">8</span></button>
+                <button type="button" class="chip is-active" data-category-filter="all" aria-pressed="true">All <span class="chip-count" data-category-count="all">28</span></button>
+                <button type="button" class="chip" data-category-filter="vanilla" aria-pressed="false"><span class="chip-cube chip-cube-vanilla" aria-hidden="true"></span>Vanilla <span class="chip-count" data-category-count="vanilla">4</span></button>
+                <button type="button" class="chip" data-category-filter="modded" aria-pressed="false"><span class="chip-cube chip-cube-modded" aria-hidden="true"></span>Modded <span class="chip-count" data-category-count="modded">12</span></button>
                 <button type="button" class="chip" data-category-filter="hacked" aria-pressed="false"><span class="chip-cube chip-cube-hacked" aria-hidden="true"></span>Hacked <span class="chip-count" data-category-count="hacked">12</span></button>
             </div>
 
@@ -4991,7 +4991,7 @@ html.clay .faq-item p { padding: 0 22px 18px; }
                 <header class="client-column-heading">
                     <span class="column-cube vanilla-cube" aria-hidden="true">V</span>
                     <div class="column-title">
-                        <h3>Vanilla <span class="category-count" id="category-count-vanilla">2</span></h3>
+                        <h3>Vanilla <span class="category-count" id="category-count-vanilla">3</span></h3>
                         <span>Classic Eaglercraft</span>
                     </div>
                 </header>
@@ -5003,7 +5003,7 @@ html.clay .faq-item p { padding: 0 22px 18px; }
                 <header class="client-column-heading">
                     <span class="column-cube modded-cube" aria-hidden="true">M</span>
                     <div class="column-title">
-                        <h3>Modded <span class="category-count" id="category-count-modded">8</span></h3>
+                        <h3>Modded <span class="category-count" id="category-count-modded">11</span></h3>
                         <span>Enhanced clients</span>
                     </div>
                 </header>
@@ -5421,23 +5421,31 @@ const CATEGORY_META = {
 
 const CLIENTS = [
     {
-        name: 'Eagler Client 26.2 (Wisp)',
-        version: '26.2',
+        name: 'Dylan Client 26.3 (Wisp)',
+        version: '26.3',
         category: 'modded',
         collection: 'Featured',
-        description: 'The flagship modern build with Wispcraft integration, letting the client join normal Java servers through a Wisp relay.',
+        description: 'The flagship modern modded build with Wispcraft integration, letting the client join normal Java servers through a Wisp relay.',
         featured: true,
         badge: 'TOP RECOMMENDATION',
-        url: 'L25kaXJtbjMvU3RhbmRhbG9uZS1FYWdsZXJjcmFmdC1GaWxlcy9yZWZzL2hlYWRzL21haW4vZWFnbGVyLWNsaWVudC13aXNwLTI2LjIuaHRtbA=='
+        url: 'L25kaXJtbjMvU3RhbmRhbG9uZS1FYWdsZXJjcmFmdC1GaWxlcy9yZWZzL2hlYWRzL21haW4vRHlsYW4tQ2xpZW50LVdpc3AtMjYuMy5odG1s'
     },
     {
-        name: 'Eaglercraft 26.2',
-        version: '26.2',
+        name: 'Eaglercraft 26.3',
+        version: '26.3',
         category: 'vanilla',
         collection: 'Featured',
         description: 'A clean, up-to-date vanilla Eaglercraft experience with no extra modules or interface changes.',
         featured: true,
         badge: 'RECOMMENDED',
+        url: 'L25kaXJtbjMvU3RhbmRhbG9uZS1FYWdsZXJjcmFmdC1GaWxlcy9yZWZzL2hlYWRzL21haW4vRWFnbGVyY3JhZnQtMjYuMy5odG1s'
+    },
+    {
+        name: 'Eaglercraft 26.2',
+        version: '26.2',
+        category: 'vanilla',
+        collection: 'Vanilla Clients',
+        description: 'The previous vanilla 26.2 build, kept for compatibility. Eaglercraft 26.3 is the recommended vanilla version.',
         url: 'L25kaXJtbjMvU3RhbmRhbG9uZS1FYWdsZXJjcmFmdC1GaWxlcy9yZWZzL2hlYWRzL21haW4vZWFnbGVyY3JhZnQtMjYuMi5odG1s'
     },
     {
@@ -5457,12 +5465,36 @@ const CLIENTS = [
         url: 'L3Bvb2xvb3BvL0VhZ2xlcmNyYWZ0MS44LjgtU2luZ2xlcGxheWVyLU11bHRpcGxheWVyLS9yZWZzL2hlYWRzL21haW4vRWFnbGVyY3JhZnRYXzFfOF91MzlfT2ZmbGluZV9TaWduZWQuaHRtbA=='
     },
     {
-        name: 'Eagler Client (No Wisp)',
+        name: 'Chromium Client',
         version: '26.2',
         category: 'modded',
         collection: 'Modded Clients',
-        description: 'Modern Eagler Client build without the Wisp proxy layer. Fast startup, a clean HUD, and the updated base game.',
-        url: 'L25kaXJtbjMvU3RhbmRhbG9uZS1FYWdsZXJjcmFmdC1GaWxlcy9yZWZzL2hlYWRzL21haW4vZWFnbGVyLWNsaWVudC1uby13aXNwLTI2LjIuaHRtbA=='
+        description: 'Modern 26.2 modded client with a refined interface and quality-of-life improvements.',
+        url: 'L25kaXJtbjMvU3RhbmRhbG9uZS1FYWdsZXJjcmFmdC1GaWxlcy9yZWZzL2hlYWRzL21haW4vQ2hyb21pdW0tQ2xpZW50LTI2LjIuaHRtbA=='
+    },
+    {
+        name: 'Eagler Client 26.2 (Wisp)',
+        version: '26.2',
+        category: 'modded',
+        collection: 'Modded Clients',
+        description: 'Modern Eagler Client build with Wispcraft integration, letting the client join normal Java servers through a Wisp relay.',
+        url: 'L25kaXJtbjMvU3RhbmRhbG9uZS1FYWdsZXJjcmFmdC1GaWxlcy9yZWZzL2hlYWRzL21haW4vZWFnbGVyLWNsaWVudC13aXNwLTI2LjIuaHRtbA=='
+    },
+    {
+        name: 'GX-Client',
+        version: '1.8.8',
+        category: 'modded',
+        collection: 'Modded Clients',
+        description: 'A 1.8.8 modded client with PvP-focused modules and a clean HUD.',
+        url: 'L25kaXJtbjMvU3RhbmRhbG9uZS1FYWdsZXJjcmFmdC1GaWxlcy9yZWZzL2hlYWRzL21haW4vR1gtQ2xpZW50LTEuOC44Lmh0bWw='
+    },
+    {
+        name: 'EB Client',
+        version: '1.8.8',
+        category: 'modded',
+        collection: 'Modded Clients',
+        description: 'A 1.8.8 modded client with toggleable modules and a lightweight interface.',
+        url: 'L25kaXJtbjMvU3RhbmRhbG9uZS1FYWdsZXJjcmFmdC1GaWxlcy9yZWZzL2hlYWRzL21haW4vRUItQ2xpZW50LTEuOC44Lmh0bWw='
     },
     {
         name: 'Resent Client v5.1',
